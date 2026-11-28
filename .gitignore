@@ -12,3 +12,8 @@ coverage/
 photo-eval-out/
 # Model drafts saved by the authoring CLI. Samples live in src/authoring.
 drafts/
+# Play upload key. Never commit a keystore. The public fingerprint goes in
+# TWA_SHA256_FINGERPRINT, not in a file here.
+*.keystore
+*.jks
+twa/android.keystore

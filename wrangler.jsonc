@@ -22,7 +22,7 @@
     "not_found_handling": "single-page-application",
     // Only /api is handled by the script (photo-lesson and photo-match).
     // Everything else, including /sw.js and _headers, is served as a static asset.
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/.well-known/assetlinks.json", "/privacy", "/privacy/", "/flyer", "/flyer/"]
   },
   // Workers Builds runs `wrangler preview` for a branch build. Previews do
   // not inherit top-level bindings. The paid gate reads env.PAID_RATE_LIMIT,
@@ -39,7 +39,14 @@
   // Photo match. The key is the Worker secret REPLICATE_API_KEY, not a var.
   "vars": {
     "MATCH_PROVIDER": "replicate",
-    "MATCH_REPLICATE_MODEL": "openai/gpt-4.1-mini"
+    "MATCH_REPLICATE_MODEL": "openai/gpt-4.1-mini",
+    // Play package id. Switch to cloud.erriccjs.drawsprout before the first
+    // upload if that name is the one Play will keep. It cannot change later.
+    "TWA_PACKAGE_NAME": "id.drawsprout.app",
+    // Public Play App Signing fingerprint. This placeholder is not a key.
+    "TWA_SHA256_FINGERPRINT": "REPLACE_WITH_PLAY_APP_SIGNING_SHA256",
+    // Optional email or URL shown on /privacy. Empty uses the Play listing contact.
+    "PRIVACY_CONTACT": ""
   },
   // One strict 6-per-10-minutes window per client, shared by every isolate.
   // The Rate Limiting binding is per location, approximate, and only 10 or 60

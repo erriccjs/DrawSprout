@@ -17,9 +17,10 @@ describe('service worker', () => {
     if (directory) await rm(directory, { recursive: true, force: true });
   });
 
-  it('activates only when the page asks, and never mentions the drawing database', async () => {
+  it('takes over on the first install, waits for the page on an update, and never mentions the drawing database', async () => {
     const source = await readFile(new URL('./service-worker.ts', import.meta.url), 'utf8');
-    expect(source.match(/scope\.skipWaiting\(/g)).toHaveLength(1);
+    expect(source.match(/scope\.skipWaiting\(/g)).toHaveLength(2);
+    expect(source).toContain('if (!scope.registration.active) await scope.skipWaiting()');
     expect(source).not.toMatch(/indexedDB|localStorage|deleteDatabase/);
     expect(source).toContain('fillPrecache');
     expect(source).toContain('resolveFetch');
@@ -42,7 +43,7 @@ describe('service worker', () => {
       expect(bundled).toContain(lesson.id);
       expect(bundled).toContain(lesson.contentVersion);
     }
-    expect(bundled.match(/\.skipWaiting\(/g)).toHaveLength(1);
+    expect(bundled.match(/\.skipWaiting\(/g)).toHaveLength(2);
     expect(bundled).toContain(manifest.revision);
     expect(bundled).not.toMatch(/indexedDB|localStorage|deleteDatabase/);
   });

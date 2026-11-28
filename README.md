@@ -111,8 +111,8 @@ phone.
   from the side edges (8px on a portrait phone, 28px otherwise). Opening a
   picture asks the browser to go fullscreen, and *Layar penuh* asks again. A
   stroke does not. If the screen changes size during a stroke, that stroke is
-  dropped. An installed copy prefers fullscreen and falls
-  back to standalone. None of this disables Android's own edge gestures
+  dropped. An installed copy uses standalone display so a Play Trusted Web
+  Activity can verify the site. None of this disables Android's own edge gestures
   (back, home, recents, the notification shade). See D-57.
 - Three assistance levels: dashed guides always visible, guides that fade after
   3/5/10 seconds, or example-in-the-panel only — plus a "show the hint" button

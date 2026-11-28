@@ -39,6 +39,7 @@ interface MessageEventLike extends Event {
 
 interface WorkerScope {
   readonly location: { readonly origin: string };
+  readonly registration: { readonly active: unknown };
   skipWaiting(): Promise<void>;
   clients: {
     claim(): Promise<void>;
@@ -119,8 +120,14 @@ async function cachedAsset(pathname: string): Promise<Response> {
 }
 
 scope.addEventListener('install', (event) => {
-  // Leave the previous worker in control until the page asks.
-  event.waitUntil(installPrecache());
+  // An update leaves the previous worker in control until the page asks.
+  // The first install has no active worker, so it takes over. That is what
+  // makes the shell available offline after the first visit, including a
+  // Play install, without swapping the cache under an open drawing.
+  event.waitUntil((async () => {
+    await installPrecache();
+    if (!scope.registration.active) await scope.skipWaiting();
+  })());
 });
 
 scope.addEventListener('activate', (event) => {

@@ -264,6 +264,9 @@ export interface Messages {
   readonly parentTime: string;
   readonly parentPrivacyTitle: string;
   readonly parentPrivacyBody: string;
+  readonly privacyPolicy: string;
+  readonly shareOnWhatsApp: string;
+  readonly printPoster: string;
   readonly doodleSendTitle: string;
   readonly doodleSendBody: string;
   readonly doodleSend: string;
@@ -558,7 +561,10 @@ const id: Messages = {
   parentNoPictures: 'Belum ada gambar selesai.',
   parentTime: 'Waktu memakai aplikasi tidak disimpan di perangkat ini.',
   parentPrivacyTitle: 'Privasi',
-  parentPrivacyBody: 'Di perangkat ini tersimpan gambar, goresan, stempel, bahasa, dan hari tantangan. Tidak ada akun dan tidak ada nama. Kalau ada internet, aplikasi mengirim hitungan tanpa nama: pelajaran yang dibuka, ponsel atau tablet, bahasa, dan apakah aplikasi sudah dibuka minggu ini. Tidak ada foto di hitungan itu. Cloudflare Web Analytics dapat menghitung kunjungan halaman, juga tanpa nama dan tanpa foto. Jiplak foto tidak meninggalkan perangkat. Doodle dari foto mengunggah foto ke server DrawSprout, yang mengirimnya ke Replicate untuk membuat gambar garis. Foto tidak disimpan setelah itu. Membagikan atau mencetak gambar dilakukan di perangkat ini. Aplikasi tidak mengunggah gambar itu. Lembar berbagi menyerahkan file ke aplikasi yang dipilih orang tua, misalnya WhatsApp. Aplikasi ini tidak membuka tautan ke situs lain.',
+  parentPrivacyBody: 'Di perangkat ini tersimpan gambar, goresan, stempel, bahasa, dan hari tantangan. Tidak ada akun dan tidak ada nama. Kalau ada internet, aplikasi mengirim hitungan tanpa nama: pelajaran yang dibuka, ponsel atau tablet, bahasa, dan apakah aplikasi sudah dibuka minggu ini. Tidak ada foto di hitungan itu. Cloudflare Web Analytics dapat menghitung kunjungan halaman, juga tanpa nama dan tanpa foto. Jiplak foto tidak meninggalkan perangkat. Doodle dari foto mengunggah foto ke server DrawSprout, yang mengirimnya ke Replicate untuk membuat gambar garis. Foto tidak disimpan setelah itu. Membagikan atau mencetak gambar dilakukan di perangkat ini. Aplikasi tidak mengunggah gambar itu. Lembar berbagi menyerahkan file ke aplikasi yang dipilih orang tua, misalnya WhatsApp. Saat anak menggambar, aplikasi tidak membuka tautan ke situs lain. Dari halaman orang tua, tautan aplikasi bisa dibagikan lewat WhatsApp.',
+  privacyPolicy: 'Kebijakan privasi',
+  shareOnWhatsApp: 'Bagikan lewat WhatsApp',
+  printPoster: 'Cetak poster untuk sekolah',
   doodleSendTitle: 'Kirim foto ini?',
   doodleSendBody: 'Bagian yang dipilih diunggah ke server DrawSprout, lalu ke Replicate, untuk dibuat gambar garis. Fotonya tidak disimpan. Hitungan pemakaian tidak berisi foto.',
   doodleSend: 'Kirim',
@@ -853,7 +859,10 @@ const en: Messages = {
   parentNoPictures: 'No finished pictures yet.',
   parentTime: 'Time spent in the app is not stored on this device.',
   parentPrivacyTitle: 'Privacy',
-  parentPrivacyBody: 'This device stores pictures, strokes, stamps, the language, and the challenge day. There is no account and no name. When online, the app sends anonymous counts: which lesson was opened, phone or tablet, language, and whether the app was already opened this week. Those counts include no photo. Cloudflare Web Analytics may count page visits, also with no name and no photo. Tracing a photo does not leave this device. Doodle from a photo uploads the photo to the DrawSprout server, which sends it to Replicate to make the line drawing. The photo is not kept after that. Sharing or printing a picture happens on this device. The app does not upload that picture. The share sheet hands the file to the app a grown-up picks, such as WhatsApp. This app does not open links to other sites.',
+  parentPrivacyBody: 'This device stores pictures, strokes, stamps, the language, and the challenge day. There is no account and no name. When online, the app sends anonymous counts: which lesson was opened, phone or tablet, language, and whether the app was already opened this week. Those counts include no photo. Cloudflare Web Analytics may count page visits, also with no name and no photo. Tracing a photo does not leave this device. Doodle from a photo uploads the photo to the DrawSprout server, which sends it to Replicate to make the line drawing. The photo is not kept after that. Sharing or printing a picture happens on this device. The app does not upload that picture. The share sheet hands the file to the app a grown-up picks, such as WhatsApp. While a child is drawing, the app does not open links to other sites. From the grown-up page, the app link can be shared on WhatsApp.',
+  privacyPolicy: 'Privacy policy',
+  shareOnWhatsApp: 'Share on WhatsApp',
+  printPoster: 'Print a poster for school',
   doodleSendTitle: 'Send this photo?',
   doodleSendBody: 'The framed part is uploaded to the DrawSprout server, then to Replicate, to make a line drawing. The photo is not kept. Usage counts include no photo.',
   doodleSend: 'Send',
