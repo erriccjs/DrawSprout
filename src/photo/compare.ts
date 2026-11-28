@@ -6,6 +6,7 @@
  */
 
 import type { LessonPackage } from '../lesson-data/schema';
+import { colourStepFills } from '../lesson-data/step-preview';
 import { LESSON_HEIGHT, LESSON_WIDTH } from './lesson-build';
 import type { RgbaImage } from './png';
 
@@ -61,13 +62,9 @@ export function renderCumulativeStep(
     data[index + 2] = base.b;
     data[index + 3] = 255;
   }
-  for (const step of steps) {
-    if (step.phase !== 'color') continue;
-    for (const id of step.colorRegionIds) {
-      const region = lesson.colorRegions.find((item) => item.id === id);
-      if (!region) continue;
-      fillPath(data, width, height, region.d, region.suggestedColor);
-    }
+  for (const fill of colourStepFills({ steps: lesson.steps, colorRegions: lesson.colorRegions }, steps.length - 1)) {
+    if (fill.fill === 'paper') continue;
+    fillPath(data, width, height, fill.d, fill.fill);
   }
   const inkSteps = steps.filter((step) => step.phase !== 'color');
   const hasOutline = inkSteps.some((step) => step.guidePaths.some((path) => path.role === 'final-outline'));
