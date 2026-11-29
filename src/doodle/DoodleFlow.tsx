@@ -180,6 +180,7 @@ export function DoodleFlow({ onCancel, onFollow, onTrace }: DoodleFlowProps) {
             step={ready.lesson.steps[0]!}
             steps={ready.lesson.steps}
             colorRegions={ready.lesson.colorRegions}
+            lessonId={ready.lesson.id}
           />
           <div className="button-row doodle-flow__actions">
             <button type="button" className="button button--primary" onClick={() => onFollow(ready.lesson, ready.png)}>

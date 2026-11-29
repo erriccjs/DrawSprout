@@ -5,11 +5,10 @@
  * intersection sits in the middle of both strokes. Construction lines may
  * cross, but their samples have to sit inside a colour fill.
  *
- * Two closed outlines that meet gain a vertex at the meeting point. Both
- * shapes stay whole, because those outlines are the edges of the colour
- * regions. Throwing the overlap away left a stub, and the colour step still
- * filled the original region, so the sample no longer matched the step. An
- * open stroke that runs through a closed shape is trimmed so it ends on it.
+ * A shape drawn later sits in front. An earlier final line must stop at that
+ * edge instead of travelling through it. A mark that sits entirely inside
+ * another shape, such as an eye, stays whole. An open stroke that runs
+ * through a closed shape is trimmed so it ends on it.
  */
 
 import type { LessonPackage } from './schema';
@@ -46,6 +45,18 @@ export function auditLesson(lesson: LessonPackage): OutlineIssue[] {
           lessonId: lesson.id,
           kind: 'crossing',
           detail: `${finals[i]!.id} × ${finals[j]!.id} @ ${Math.round(hit.x)},${Math.round(hit.y)}`,
+        });
+      }
+      // A circle sitting across an oval can miss the segment test when the
+      // samples are short. If the earlier line is both inside and outside
+      // the later closed shape, it is still cutting through the front edge.
+      const later = finals[j]!.points;
+      const laterClosed = later.length >= 4 && distance(later[0]!, later[later.length - 1]!) < 2;
+      if (i < j && laterClosed && passesThrough(finals[i]!.points, later)) {
+        issues.push({
+          lessonId: lesson.id,
+          kind: 'crossing',
+          detail: `${finals[i]!.id} through ${finals[j]!.id}`,
         });
       }
     }
@@ -158,30 +169,21 @@ function repairOutlines(paths: readonly { id: string; d: string }[]): Map<string
   const closed = new Map(paths.map((path) => [path.id, isClosed(contours.get(path.id) ?? [])]));
   let changed = false;
   for (let pass = 0; pass < 3; pass += 1) {
-    for (const path of paths) {
+    for (let index = 0; index < paths.length; index += 1) {
+      const path = paths[index]!;
       const mine = contours.get(path.id) ?? [];
       let next = mine;
+      for (let later = index + 1; later < paths.length; later += 1) {
+        const other = paths[later]!;
+        if (!closed.get(other.id)) continue;
+        const front = contours.get(other.id) ?? [];
+        next = next.flatMap((piece) => clipOutside(piece, front));
+      }
       for (const other of paths) {
         if (other.id === path.id) continue;
         const theirs = contours.get(other.id) ?? [];
-        if (closed.get(path.id) && closed.get(other.id)) {
-          // Keep the whole outline. A new vertex at the meeting point is a
-          // junction, so the crossing is gone and the colour fill still has
-          // its edge.
-          next = insertJunctions(next, theirs);
-        } else if (!closed.get(path.id) && closed.get(other.id)) {
-          next = keepOutside(next, theirs);
-        } else if (!closed.get(path.id) && !closed.get(other.id)) {
-          next = splitAtCrossings(next, theirs);
-        }
-      }
-      if (next.length > 1) {
-        const split: Point[][] = [];
-        for (let index = 0; index < next.length; index += 1) {
-          const rest = next.filter((_, other) => other !== index);
-          split.push(...splitAtCrossings([next[index]!], rest));
-        }
-        next = split;
+        if (!closed.get(path.id) && closed.get(other.id)) next = keepOutside(next, theirs);
+        else if (!closed.get(path.id) && !closed.get(other.id)) next = splitAtCrossings(next, theirs);
       }
       if (serialize(next) !== serialize(mine)) {
         contours.set(path.id, next);
@@ -203,6 +205,98 @@ function repairOutlines(paths: readonly { id: string; d: string }[]): Map<string
   return result;
 }
 
+/** The earlier stroke is both inside and outside a later closed shape. */
+function passesThrough(stroke: readonly Point[], shape: readonly Point[]): boolean {
+  if (shape.length < 4 || stroke.length < 2) return false;
+  let inside = 0;
+  let outside = 0;
+  for (const point of stroke) {
+    if (boundaryDistance(point, shape) <= 6) continue;
+    if (pointInPolygon(point, shape)) inside += 1;
+    else outside += 1;
+  }
+  return inside >= 2 && outside >= 2;
+}
+
+function boundaryDistance(point: Point, shape: readonly Point[]): number {
+  let best = Infinity;
+  for (let index = 0; index < shape.length; index += 1) {
+    const start = shape[index]!;
+    const end = shape[(index + 1) % shape.length]!;
+    if (distance(start, end) < 0.5) continue;
+    best = Math.min(best, distanceToSegment(point, start, end));
+  }
+  return best;
+}
+
+function clipOutside(piece: Point[], fronts: Point[][]): Point[][] {
+  let pieces = [piece];
+  for (const front of fronts) {
+    if (front.length < 4) continue;
+    pieces = pieces.flatMap((chain) => clipOne(chain, front));
+  }
+  return pieces;
+}
+
+function clipOne(chain: Point[], polygon: Point[]): Point[][] {
+  if (!passesThrough(chain, polygon) && crossingsBetween(chain, polygon).length === 0) return [chain];
+  const kept: Point[][] = [];
+  let current: Point[] | null = null;
+  const clear = (point: Point) => boundaryDistance(point, polygon) <= 6 || !pointInPolygon(point, polygon);
+  for (let index = 0; index < chain.length; index += 1) {
+    const point = chain[index]!;
+    if (clear(point)) {
+      if (!current) current = [];
+      if (index > 0 && !clear(chain[index - 1]!)) {
+        const hit = firstBoundaryHit(chain[index - 1]!, point, polygon);
+        if (hit) current.push(hit);
+      }
+      current.push({ ...point });
+    } else if (current) {
+      const hit = firstBoundaryHit(current[current.length - 1]!, point, polygon);
+      if (hit) current.push(hit);
+      if (current.length >= 2) kept.push(current);
+      current = null;
+    }
+  }
+  if (current && current.length >= 2) kept.push(current);
+  return kept.length > 0 ? kept : [chain];
+}
+
+function firstBoundaryHit(start: Point, end: Point, polygon: readonly Point[]): Point | null {
+  let bestT = 2;
+  let best: Point | null = null;
+  for (let index = 0; index < polygon.length; index += 1) {
+    const left = polygon[index]!;
+    const right = polygon[(index + 1) % polygon.length]!;
+    if (distance(left, right) < 0.5) continue;
+    const hit = strictCross(start, end, left, right);
+    if (hit && hit.t < bestT) {
+      bestT = hit.t;
+      best = hit.point;
+    }
+  }
+  return best;
+}
+
+function strictCross(
+  a: Point,
+  b: Point,
+  c: Point,
+  d: Point,
+): { t: number; point: Point } | null {
+  const abx = b.x - a.x;
+  const aby = b.y - a.y;
+  const cdx = d.x - c.x;
+  const cdy = d.y - c.y;
+  const denom = abx * cdy - aby * cdx;
+  if (Math.abs(denom) < 1e-6) return null;
+  const t = ((c.x - a.x) * cdy - (c.y - a.y) * cdx) / denom;
+  const u = ((c.x - a.x) * aby - (c.y - a.y) * abx) / denom;
+  if (t <= 0.001 || t >= 0.999 || u <= 0.001 || u >= 0.999) return null;
+  return { t, point: { x: a.x + t * abx, y: a.y + t * aby } };
+}
+
 function keepOutside(chains: Point[][], front: Point[][]): Point[][] {
   const polygon = front[0] ?? [];
   if (polygon.length < 3) return chains;
@@ -216,29 +310,6 @@ function keepOutside(chains: Point[][], front: Point[][]): Point[][] {
     }
   }
   return kept.length > 0 ? kept : chains;
-}
-
-function insertJunctions(chains: Point[][], other: Point[][]): Point[][] {
-  return chains.map((chain) => insertCuts(chain, other.flatMap((contour) => crossingsBetween(chain, contour))));
-}
-
-function insertCuts(chain: readonly Point[], cuts: readonly Point[]): Point[] {
-  if (cuts.length === 0 || chain.length < 2) return chain.map((point) => ({ ...point }));
-  const next: Point[] = [{ ...chain[0]! }];
-  for (let i = 0; i < chain.length - 1; i += 1) {
-    const a = chain[i]!;
-    const b = chain[i + 1]!;
-    const onSegment = cuts
-      .map((cut) => ({ cut, t: project(a, b, cut) }))
-      .filter((item) => item.t > 0.02 && item.t < 0.98 && distanceToSegment(item.cut, a, b) < 1.5)
-      .sort((left, right) => left.t - right.t);
-    for (const item of onSegment) {
-      const last = next[next.length - 1]!;
-      if (distance(last, item.cut) > 0.5) next.push({ ...item.cut });
-    }
-    if (distance(next[next.length - 1]!, b) > 0.5) next.push({ ...b });
-  }
-  return next.length >= 2 ? next : chain.map((point) => ({ ...point }));
 }
 
 function splitAtCrossings(chains: Point[][], other: Point[][]): Point[][] {

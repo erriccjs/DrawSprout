@@ -19,7 +19,7 @@ export function contactSheetHtml(entry: CategoryLesson): string {
       `<path d="${escapeAttr(fill.d)}" fill="${fill.fill === 'paper' ? '#ffffff' : fill.fill}" />`
     )).join('');
     const strokes = preview.strokes.map((stroke) => (
-      `<path d="${escapeAttr(stroke.d)}" fill="none" stroke="${PREVIEW_INK[stroke.kind]}" stroke-width="${previewStrokeWidth(stroke.kind)}" ${stroke.kind === 'construction' ? 'stroke-dasharray="12 14"' : ''} stroke-linecap="round" stroke-linejoin="round" />`
+      `<path d="${escapeAttr(stroke.d)}" fill="none" stroke="${PREVIEW_INK[stroke.kind]}" stroke-width="${previewStrokeWidth(stroke.kind, lesson.id)}" ${stroke.kind === 'construction' ? 'stroke-dasharray="12 14"' : ''} stroke-linecap="round" stroke-linejoin="round" />`
     )).join('');
     const active = preview.activeOutlines.map((stroke) => (
       `<path d="${escapeAttr(stroke.d)}" fill="none" stroke="${PREVIEW_INK.new}" stroke-width="7" stroke-linejoin="round" />`

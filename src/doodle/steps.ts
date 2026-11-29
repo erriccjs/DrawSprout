@@ -88,6 +88,8 @@ export function buildDoodleLesson(doodle: RgbaImage, photo: RgbaImage): LessonPa
   // and legs are the same cream: painting it is one thing a child decides to
   // do, not ten. `colorRegionIds` already takes a list, and the photo pipeline
   // buckets its colours the same way.
+  const guidePaths = steps.flatMap((step) => step.guidePaths.map((path) => path.d));
+  if (filled.length > 0) snapFillsToOutlines(filled, guidePaths);
   const buckets = filled.length > 0
     ? colourBuckets(filled)
     : colourBuckets(colours.map((colour, index) => ({
@@ -743,6 +745,80 @@ export function doodleInteriorCoverage(doodle: RgbaImage, photo: RgbaImage): num
   } catch {
     return 0;
   }
+}
+
+/**
+ * A traced line is a band of ink. The colour stops at the inner edge, so the
+ * sample shows a white gap before the dark stroke. When one closed outline
+ * wraps exactly one colour, the colour grows out to that outline.
+ */
+function snapFillsToOutlines(
+  areas: Array<{ d: string; hex: string; pixels: number }>,
+  guides: readonly string[],
+): void {
+  const loops = guides
+    .filter((d) => /Z\s*$/i.test(d.trim()))
+    .map((d) => {
+      const points = pathPoints(d);
+      return { d, points, area: Math.abs(polygonArea(points)) };
+    })
+    .filter((loop) => loop.points.length >= 4 && loop.area > 0);
+  const centroids = areas.map((area) => centroidOf(pathPoints(area.d)));
+  areas.forEach((area, index) => {
+    const red = Number.parseInt(area.hex.slice(1, 3), 16);
+    const green = Number.parseInt(area.hex.slice(3, 5), 16);
+    const blue = Number.parseInt(area.hex.slice(5, 7), 16);
+    const luma = red * 0.3 + green * 0.59 + blue * 0.11;
+    // A near-black fill that copies the whole outline is the shadow, not the ink.
+    if (luma < 80) return;
+    const center = centroids[index];
+    if (!center) return;
+    const containers = loops
+      .filter((loop) => pointInside(center, loop.points))
+      .sort((left, right) => left.area - right.area);
+    const outline = containers[0];
+    if (!outline) return;
+    const inside = centroids.filter((point) => point !== null && pointInside(point, outline.points)).length;
+    if (inside === 1) area.d = outline.d;
+  });
+}
+
+function pathPoints(d: string): Array<{ x: number; y: number }> {
+  return [...d.matchAll(/[ML]\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)/g)].map((match) => ({
+    x: Number(match[1]),
+    y: Number(match[2]),
+  }));
+}
+
+function centroidOf(points: readonly { x: number; y: number }[]): { x: number; y: number } | null {
+  if (points.length === 0) return null;
+  const sum = points.reduce((total, point) => ({ x: total.x + point.x, y: total.y + point.y }), { x: 0, y: 0 });
+  return { x: sum.x / points.length, y: sum.y / points.length };
+}
+
+function polygonArea(points: readonly { x: number; y: number }[]): number {
+  let area = 0;
+  for (let index = 0; index < points.length; index += 1) {
+    const next = points[(index + 1) % points.length];
+    const point = points[index];
+    if (!point || !next) continue;
+    area += point.x * next.y - next.x * point.y;
+  }
+  return area / 2;
+}
+
+function pointInside(point: { x: number; y: number }, polygon: readonly { x: number; y: number }[]): boolean {
+  let inside = false;
+  for (let index = 0, previous = polygon.length - 1; index < polygon.length; previous = index, index += 1) {
+    const start = polygon[previous];
+    const end = polygon[index];
+    if (!start || !end || (start.y > point.y) === (end.y > point.y)) continue;
+    const span = end.y - start.y;
+    if (span === 0) continue;
+    const x = start.x + ((point.y - start.y) / span) * (end.x - start.x);
+    if (x > point.x) inside = !inside;
+  }
+  return inside;
 }
 
 function colourBuckets(

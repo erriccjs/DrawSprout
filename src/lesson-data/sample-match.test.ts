@@ -11,7 +11,7 @@ import { buildDoodleLesson } from '../doodle/steps';
 import type { RgbaImage } from '../photo/png';
 import { NUSANTARA_LESSONS } from '../packs/nusantara/lessons';
 import { BUNDLED_LESSONS } from './index';
-import { auditLesson, cleanLessonOutlines, flattenContours, type Point } from './outline-crossings';
+import { auditLesson, cleanLessonOutlines } from './outline-crossings';
 import type { LessonPackage } from './schema';
 import { colourStepFills, finishedSample } from './step-preview';
 
@@ -28,12 +28,16 @@ describe('the sample matches the colour steps', () => {
     }
   });
 
-  it('keeps a colour-region outline whole after crossings are cut', () => {
+  it('stops an earlier outline at a shape drawn in front of it', () => {
     for (const lesson of shipped) {
       const playable = cleanLessonOutlines(lesson);
-      expect(auditLesson(playable).filter((issue) => issue.kind === 'crossing')).toEqual([]);
-      for (const problem of outlineLeftTheRegion(lesson, playable)) {
-        expect(problem, problem).toBe('');
+      const crossings = auditLesson(playable).filter((issue) => issue.kind === 'crossing');
+      expect(crossings, lesson.id).toEqual([]);
+      for (const step of playable.steps) {
+        for (const guide of step.guidePaths) {
+          if (guide.role !== 'final-outline') continue;
+          expect(guide.d.trim().length, `${lesson.id}:${guide.id}`).toBeGreaterThan(4);
+        }
       }
     }
   });
@@ -72,47 +76,6 @@ function sampleMatchesSteps(lesson: LessonPackage): boolean {
       && fill.fill === expected.fill
       && fill.fill !== 'paper';
   });
-}
-
-/**
- * A guide that is the edge of a colour region has to stay that edge.
- * The old cutter kept only the piece outside another shape, so the sample
- * line no longer went around the region the colour step fills.
- */
-function outlineLeftTheRegion(original: LessonPackage, playable: LessonPackage): string[] {
-  const problems: string[] = [];
-  const guides = new Map(original.steps.flatMap((step) => step.guidePaths).map((path) => [path.id, path.d]));
-  for (const step of playable.steps) {
-    for (const guide of step.guidePaths) {
-      if (guide.role !== 'final-outline') continue;
-      const authored = guides.get(guide.id);
-      if (!authored || !boundsRegion(authored, original.colorRegions.map((region) => region.d))) continue;
-      const kept = shareNear(flattenContours(authored).flat(), flattenContours(guide.d).flat(), 8);
-      if (kept < 0.85) problems.push(`${original.id}:${guide.id} kept ${kept.toFixed(2)} of its colour edge`);
-    }
-  }
-  return problems;
-}
-
-function boundsRegion(guide: string, regions: readonly string[]): boolean {
-  const edge = normalize(guide);
-  return regions.some((region) => {
-    const fill = normalize(region);
-    return fill === edge || fill === `${edge} Z` || fill.startsWith(`${edge} `);
-  });
-}
-
-function normalize(d: string): string {
-  return d.replace(/\s+/g, ' ').trim();
-}
-
-function shareNear(source: readonly Point[], target: readonly Point[], tolerance: number): number {
-  if (source.length === 0) return 1;
-  let near = 0;
-  for (const point of source) {
-    if (target.some((other) => Math.hypot(point.x - other.x, point.y - other.y) <= tolerance)) near += 1;
-  }
-  return near / source.length;
 }
 
 function ringDoodle(): RgbaImage {

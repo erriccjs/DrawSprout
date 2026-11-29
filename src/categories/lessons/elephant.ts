@@ -11,17 +11,18 @@ const HIDE = '#8e98a3';
 const EAR_PINK = '#e7b7b0';
 const TUSK = '#f4f1ea';
 
-const BODY = ellipse(390, 455, 185, 120);
-const HEAD = circle(640, 355, 95);
-const EAR = ellipse(555, 300, 72, 98);
-const INNER_EAR = ellipse(555, 305, 42, 62);
-const TRUNK = 'M 715 410 C 790 470 800 580 710 660';
-const TUSK_PATH = 'M 690 425 L 790 455';
-const LEG_FRONT = 'M 500 545 L 478 690 Q 545 718 612 688 L 590 535 Z';
-const LEG_BACK = 'M 250 550 L 220 692 Q 292 720 362 686 L 345 540 Z';
-const TAIL = 'M 215 430 C 145 445 130 520 185 545';
-const EYE = circle(690, 325, 10);
-const PUPIL = circle(694, 327, 4);
+const BODY = ellipse(360, 480, 165, 110);
+const HEAD = circle(580, 400, 95);
+const EAR = ellipse(500, 330, 78, 100);
+const INNER_EAR = ellipse(505, 335, 42, 58);
+/** A filled trunk. Both ends sit on the head, and the rest hangs in front. */
+const TRUNK = 'M 670 412 C 830 500 880 640 780 730 L 680 750 C 760 640 740 530 645 460';
+const TUSK_PATH = 'M 641 473 L 760 520 L 748 542 L 612 489';
+const LEG_FRONT = 'M 430 575 L 415 720 L 520 720 L 500 570';
+const LEG_BACK = 'M 250 585 L 230 720 L 340 720 L 325 580';
+const TAIL = 'M 200 450 C 140 455 130 520 175 540';
+const EYE = circle(660, 360, 10);
+const PUPIL = circle(664, 362, 4);
 
 const HIDE_REGIONS = [
   region('body', 'Badan', `${BODY} Z`, HIDE),
@@ -29,6 +30,7 @@ const HIDE_REGIONS = [
   region('ear', 'Telinga', `${EAR} Z`, HIDE),
   region('leg-front', 'Kaki depan', LEG_FRONT, HIDE),
   region('leg-back', 'Kaki belakang', LEG_BACK, HIDE),
+  region('trunk', 'Belalai', `${TRUNK} Z`, HIDE),
 ];
 
 export const ELEPHANT_CATEGORY: CategoryLesson = {
@@ -46,10 +48,11 @@ export const ELEPHANT_CATEGORY: CategoryLesson = {
     id: 'elephant',
     title: 'Gajah',
     subtitle: 'Badan besar, lalu belalai',
+    contentVersion: '1.3.0',
     colorRegions: [
       ...HIDE_REGIONS,
       region('inner-ear', 'Dalam telinga', `${INNER_EAR} Z`, EAR_PINK),
-      region('tusk', 'Gading', 'M 688 418 L 792 448 L 786 462 L 690 432 Z', TUSK),
+      region('tusk', 'Gading', `${TUSK_PATH} Z`, TUSK),
     ],
     steps: [
       outline('body', 'Gambar lonjong besar untuk badan.', [
@@ -61,12 +64,12 @@ export const ELEPHANT_CATEGORY: CategoryLesson = {
       outline('ear', 'Gambar telinga besar.', [
         guide('ear', EAR),
       ], 'Telinga lonjong di belakang kepala.'),
-      outline('trunk', 'Gambar belalai.', [
+      outline('trunk', 'Gambar belalai yang terisi.', [
         guide('trunk', TRUNK),
-      ], 'Satu garis panjang yang melengkung ke bawah.'),
-      outline('tusk', 'Gambar gading.', [
+      ], 'Lebar di kepala, lalu menyempit ke bawah.'),
+      outline('tusk', 'Gambar gading di bawah belalai.', [
         guide('tusk', TUSK_PATH),
-      ], 'Garis pendek di samping belalai.'),
+      ], 'Gading pendek, tidak memotong belalai.'),
       outline('legs', 'Gambar dua kaki.', [
         guide('leg-back', LEG_BACK),
         guide('leg-front', LEG_FRONT),
