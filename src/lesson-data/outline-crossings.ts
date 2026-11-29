@@ -185,14 +185,6 @@ function repairOutlines(paths: readonly { id: string; d: string }[]): Map<string
         if (!closed.get(path.id) && closed.get(other.id)) next = keepOutside(next, theirs);
         else if (!closed.get(path.id) && !closed.get(other.id)) next = splitAtCrossings(next, theirs);
       }
-      if (next.length > 1) {
-        const split: Point[][] = [];
-        for (let piece = 0; piece < next.length; piece += 1) {
-          const rest = next.filter((_, other) => other !== piece);
-          split.push(...splitAtCrossings([next[piece]!], rest));
-        }
-        next = split;
-      }
       if (serialize(next) !== serialize(mine)) {
         contours.set(path.id, next);
         changed = true;

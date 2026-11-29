@@ -31,7 +31,7 @@ export const ANATOMY: Readonly<Record<string, Anatomy>> = {
   },
   lion: {
     inside: [{ marks: ['eye', 'pupil'], parents: ['head'] }],
-    joins: [['body', 'mane'], ['mane', 'head'], ['body', 'leg-front'], ['body', 'leg-back'], ['body', 'tail'], ['tail', 'tuft'], ['head', 'nose']],
+    joins: [['body', 'mane'], ['mane', 'head'], ['mane', 'ear-left'], ['mane', 'ear-right'], ['body', 'leg-front'], ['body', 'leg-back'], ['body', 'tail'], ['tail', 'tuft'], ['head', 'nose']],
   },
   duck: {
     inside: [{ marks: ['eye'], parents: ['head'] }],
@@ -55,7 +55,7 @@ export const ANATOMY: Readonly<Record<string, Anatomy>> = {
   },
   'ondel-ondel': {
     inside: [{ marks: ['eye-left', 'eye-right'], parents: ['head'] }],
-    joins: [['body', 'head'], ['head', 'crown'], ['body', 'arm-left'], ['body', 'arm-right']],
+    joins: [['body', 'head'], ['body', 'sarong'], ['head', 'crown'], ['body', 'arm-left'], ['body', 'arm-right']],
   },
   'perahu-pinisi': {
     joins: [['hull', 'mast'], ['hull', 'mast-fore'], ['mast', 'sail-main'], ['mast-fore', 'sail-front']],
@@ -67,10 +67,13 @@ export const ANATOMY: Readonly<Record<string, Anatomy>> = {
   },
   becak: {
     inside: [{ marks: ['seat'], parents: ['cabin'] }],
-    joins: [['cabin', 'hood'], ['cabin', 'wheel-mid'], ['cabin', 'wheel-front'], ['fork', 'wheel-back']],
+    joins: [['cabin', 'hood'], ['cabin', 'wheel-mid'], ['cabin', 'wheel-front'], ['fork', 'wheel-back'], ['post-mid', 'saddle'], ['handle', 'cabin']],
   },
   'batik-kawung': {
-    inside: [{ marks: ['petal-n', 'petal-e', 'petal-s', 'petal-w', 'seed', 'dot-ne', 'dot-se', 'dot-sw', 'dot-nw'], parents: ['ring'] }],
+    inside: [{
+      marks: ['a-n', 'a-e', 'a-s', 'a-w', 'a-seed', 'b-n', 'b-e', 'b-s', 'b-w', 'b-seed', 'c-n', 'c-e', 'c-s', 'c-w', 'c-seed', 'd-n', 'd-e', 'd-s', 'd-w', 'd-seed'],
+      parents: ['frame'],
+    }],
     joins: [],
   },
   character: {
@@ -95,7 +98,7 @@ export const ANATOMY: Readonly<Record<string, Anatomy>> = {
   },
   elephant: {
     inside: [{ marks: ['eye'], parents: ['head'] }],
-    joins: [['body', 'head'], ['head', 'trunk'], ['body', 'leg-front'], ['head', 'ear']],
+    joins: [['body', 'head'], ['head', 'trunk'], ['head', 'tusk'], ['body', 'leg-front'], ['head', 'ear']],
   },
   bird: {
     inside: [{ marks: ['eye'], parents: ['head'] }],

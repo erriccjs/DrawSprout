@@ -42,7 +42,7 @@ export interface StepPreview {
 const PAPER = 'paper';
 
 export function stepPreview(
-  lesson: Pick<LessonPackage, 'steps' | 'colorRegions'>,
+  lesson: Pick<LessonPackage, 'steps' | 'colorRegions'> & { id?: string },
   stepIndex: number,
 ): StepPreview {
   const step = lesson.steps[stepIndex];
@@ -64,14 +64,14 @@ export function stepPreview(
  * Its fills are the colour steps, in order: one step colour, that step's regions.
  */
 export function finishedSample(
-  lesson: Pick<LessonPackage, 'steps' | 'colorRegions'>,
+  lesson: Pick<LessonPackage, 'steps' | 'colorRegions'> & { id?: string },
 ): StepPreview {
   return stepPreview(lesson, Math.max(0, lesson.steps.length - 1));
 }
 
 /** Colour already laid down by the steps up to and including `throughIndex`. */
 export function colourStepFills(
-  lesson: Pick<LessonPackage, 'steps' | 'colorRegions'>,
+  lesson: Pick<LessonPackage, 'steps' | 'colorRegions'> & { id?: string },
   throughIndex: number,
 ): PreviewFill[] {
   const rows: { fill: PreviewFill; depth: number }[] = [];
@@ -121,7 +121,7 @@ function strokesFor(steps: readonly LessonStep[], stepIndex: number, step: Lesso
 }
 
 function fillsFor(
-  lesson: Pick<LessonPackage, 'steps' | 'colorRegions'>,
+  lesson: Pick<LessonPackage, 'steps' | 'colorRegions'> & { id?: string },
   stepIndex: number,
   step: LessonStep,
 ): PreviewFill[] {
@@ -135,7 +135,10 @@ function fillsFor(
   return fills;
 }
 
-export function previewStrokeWidth(kind: PreviewKind): number {
+export function previewStrokeWidth(kind: PreviewKind, lessonId = ''): number {
+  // A doodle line is traced around both sides of the ink. A wider stroke
+  // covers the paper that would otherwise show between those two edges.
+  if (lessonId.startsWith('doodle-')) return kind === 'construction' ? 4 : 64;
   if (kind === 'new') return 10;
   if (kind === 'earlier') return 6;
   return 4;

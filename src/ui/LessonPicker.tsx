@@ -18,7 +18,7 @@ import { LanguageSwitch } from '../i18n/LanguageSwitch';
 import { useI18n } from '../i18n/context';
 import { say } from '../i18n/generated';
 import { presentLesson } from '../i18n/present';
-import { finishedSample, PREVIEW_INK } from '../lesson-data/step-preview';
+import { finishedSample, previewStrokeWidth, PREVIEW_INK } from '../lesson-data/step-preview';
 import type { LessonPackage } from '../lesson-data/schema';
 import type { MessageKey } from '../i18n/messages';
 import type { PhotoLessonRecord } from '../persistence/photo-lesson-store';
@@ -435,7 +435,7 @@ function LessonPicture({ lesson }: { readonly lesson: LessonPackage }) {
           d={stroke.d}
           fill="none"
           stroke={PREVIEW_INK[stroke.kind]}
-          strokeWidth={8}
+          strokeWidth={previewStrokeWidth(stroke.kind, lesson.id)}
           strokeLinecap="round"
           strokeLinejoin="round"
         />

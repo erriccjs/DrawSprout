@@ -9,7 +9,7 @@
 import { useEffect, useState } from 'react';
 import { useI18n } from '../i18n/context';
 import { presentLesson } from '../i18n/present';
-import { finishedSample, PREVIEW_INK } from '../lesson-data/step-preview';
+import { finishedSample, previewStrokeWidth, PREVIEW_INK } from '../lesson-data/step-preview';
 import type { LessonPackage } from '../lesson-data/schema';
 import { PACKS, lessonsIn, type ContentPack } from '../packs/catalogue';
 import {
@@ -177,7 +177,7 @@ function FinishedMark({ lesson }: { readonly lesson: LessonPackage }) {
         <path key={fill.id} d={fill.d} fill={fill.fill === 'paper' ? 'var(--paper)' : fill.fill} stroke="none" />
       ))}
       {preview.strokes.map((stroke) => (
-        <path key={stroke.id} d={stroke.d} fill="none" stroke={PREVIEW_INK[stroke.kind]} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+        <path key={stroke.id} d={stroke.d} fill="none" stroke={PREVIEW_INK[stroke.kind]} strokeWidth={previewStrokeWidth(stroke.kind, lesson.id)} strokeLinecap="round" strokeLinejoin="round" />
       ))}
     </svg>
   );
