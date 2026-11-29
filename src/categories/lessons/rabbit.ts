@@ -17,7 +17,7 @@ const EAR_BACK = 'M 575 300 C 540 160 575 40 615 48 C 650 60 655 190 620 320 Z';
 const INNER_FRONT = 'M 650 300 C 648 200 678 115 700 125 C 720 140 698 230 668 325 Z';
 const INNER_BACK = 'M 590 290 C 568 190 590 110 615 115 C 638 125 640 200 625 305 Z';
 const TAIL = circle(340, 490, 40);
-const PAW_FRONT = ellipse(610, 668, 50, 30);
+const PAW_FRONT = ellipse(548, 640, 48, 28);
 const PAW_BACK = ellipse(400, 662, 78, 26);
 const EYE = circle(640, 350, 12);
 const PUPIL = circle(644, 352, 5);
@@ -41,6 +41,7 @@ export const RABBIT_CATEGORY: CategoryLesson = {
     id: 'rabbit',
     title: 'Kelinci',
     subtitle: 'Badan bulat, kepala, lalu telinga panjang',
+    contentVersion: '1.1.0',
     colorRegions: [
       region('body', 'Badan', `${BODY} Z`, FUR),
       region('head', 'Kepala', `${HEAD} Z`, FUR),

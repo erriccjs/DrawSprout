@@ -11,13 +11,13 @@ const BILL = '#f0c43a';
 const FOOT = '#e07a32';
 
 const BODY = ellipse(430, 480, 175, 100);
-const HEAD = circle(660, 370, 62);
-const BILL_PATH = ellipse(770, 390, 58, 18);
+const HEAD = circle(610, 410, 62);
+const BILL_PATH = ellipse(720, 430, 58, 18);
 const WING = ellipse(450, 475, 85, 42);
 const TAIL = 'M 265 455 C 180 430 155 510 240 525';
 const FOOT_PATH = 'M 470 570 L 455 650 L 400 670 L 455 658 L 470 675 L 500 655 L 470 640 Z';
-const EYE = circle(685, 355, 8);
-const PUPIL = circle(688, 356, 3);
+const EYE = circle(635, 395, 8);
+const PUPIL = circle(638, 396, 3);
 
 const WHITE_REGIONS = [
   region('body', 'Badan', `${BODY} Z`, WHITE),
@@ -40,6 +40,7 @@ export const DUCK_CATEGORY: CategoryLesson = {
     id: 'duck',
     title: 'Bebek',
     subtitle: 'Badan, kepala, lalu paruh',
+    contentVersion: '1.1.0',
     colorRegions: [
       ...WHITE_REGIONS,
       region('bill', 'Paruh', `${BILL_PATH} Z`, BILL),

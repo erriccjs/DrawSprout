@@ -23,9 +23,9 @@ const LEG_BACK = 'M 220 605 L 202 710 Q 245 730 288 706 L 274 598 Z';
 const SPOT_A = 'M 250 520 C 230 500 270 485 305 505 C 325 525 300 555 265 548 C 245 542 242 530 250 520 Z';
 const SPOT_B = 'M 340 560 C 325 545 355 530 385 548 C 400 568 375 590 345 582 C 330 576 328 568 340 560 Z';
 const SPOT_C = 'M 390 500 C 378 485 410 475 428 495 C 438 512 420 530 398 524 C 385 518 382 508 390 500 Z';
-const SPOT_D = 'M 470 430 C 458 410 485 395 505 418 C 515 438 495 455 475 448 C 462 442 460 436 470 430 Z';
-const SPOT_E = 'M 520 340 C 508 322 535 308 552 328 C 560 346 542 362 525 356 C 514 350 512 346 520 340 Z';
-const SPOT_F = 'M 575 270 C 565 255 590 245 605 262 C 612 278 595 292 580 286 C 570 280 568 276 575 270 Z';
+const SPOT_D = `${ellipse(492, 498, 12, 9)} Z`;
+const SPOT_E = `${ellipse(584, 350, 8, 12)} Z`;
+const SPOT_F = `${ellipse(612, 275, 12, 10)} Z`;
 const SPOT_G = 'M 745 168 C 735 156 760 148 773 163 C 779 176 763 186 750 180 C 741 176 739 172 745 168 Z';
 const TAIL = 'M 190 530 C 130 545 115 620 165 650';
 const TUFT = circle(168, 658, 14);
@@ -59,6 +59,7 @@ export const GIRAFFE_CATEGORY: CategoryLesson = {
     id: 'giraffe',
     title: 'Jerapah',
     subtitle: 'Badan, leher panjang, lalu kepala',
+    contentVersion: '1.1.0',
     colorRegions: [
       ...COAT_REGIONS,
       region('spot-a', 'Bercak belakang', SPOT_A, SPOT),

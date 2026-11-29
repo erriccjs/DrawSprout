@@ -12,17 +12,17 @@ const MANE = '#a56b2a';
 const NOSE = '#3a3a3a';
 
 const BODY = ellipse(370, 490, 175, 115);
-const MANE_PATH = circle(655, 325, 128);
-const HEAD = circle(660, 335, 70);
-const EAR = 'M 600 230 C 575 175 630 165 640 220 Z';
+const MANE_PATH = circle(560, 420, 128);
+const HEAD = circle(600, 400, 70);
+const EAR = 'M 505 325 C 480 270 535 260 545 315 Z';
 const LEG_FRONT = 'M 470 560 L 455 690 Q 515 716 575 688 L 555 548 Z';
 const LEG_BACK = 'M 250 565 L 228 692 Q 292 718 352 686 L 332 552 Z';
 const TAIL = 'M 210 470 C 120 500 130 630 200 650';
 const TUFT = circle(205, 665, 22);
-const EYE = circle(690, 315, 10);
-const PUPIL = circle(694, 317, 4);
-const NOSE_PATH = circle(725, 355, 8);
-const MOUTH = 'M 710 375 Q 680 395 655 378';
+const EYE = circle(630, 380, 10);
+const PUPIL = circle(634, 382, 4);
+const NOSE_PATH = circle(665, 420, 8);
+const MOUTH = 'M 650 440 Q 620 460 595 443';
 
 const BODY_REGIONS = [
   region('body', 'Badan', `${BODY} Z`, FUR),
@@ -48,6 +48,7 @@ export const LION_CATEGORY: CategoryLesson = {
     id: 'lion',
     title: 'Singa',
     subtitle: 'Badan, surai, lalu kepala',
+    contentVersion: '1.1.0',
     colorRegions: [
       region('mane', 'Surai', `${MANE_PATH} Z`, MANE),
       region('tuft', 'Jumbai', `${TUFT} Z`, MANE),

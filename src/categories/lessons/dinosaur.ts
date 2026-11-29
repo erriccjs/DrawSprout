@@ -12,14 +12,14 @@ const BELLY = '#d7e6b0';
 
 const BODY = ellipse(430, 500, 155, 95);
 const NECK = 'M 545 470 L 700 250 L 760 275 L 610 510 Z';
-const HEAD = ellipse(810, 235, 58, 34);
+const HEAD = ellipse(770, 260, 58, 34);
 const TAIL = 'M 285 505 C 160 520 70 610 40 700';
 const LEG_FRONT = 'M 500 560 L 488 690 Q 530 712 572 688 L 555 552 Z';
 const LEG_BACK = 'M 320 565 L 300 692 Q 345 716 392 688 L 375 555 Z';
 const PLATE_A = 'M 360 420 L 390 350 L 420 420 Z';
 const PLATE_B = 'M 450 415 L 480 345 L 510 415 Z';
-const EYE = circle(830, 225, 6);
-const PUPIL = circle(832, 226, 3);
+const EYE = circle(790, 250, 6);
+const PUPIL = circle(792, 251, 3);
 
 const BODY_REGIONS = [
   region('body', 'Badan', `${BODY} Z`, GREEN),
@@ -45,6 +45,7 @@ export const DINOSAUR_CATEGORY: CategoryLesson = {
     id: 'dinosaur',
     title: 'Dinosaurus',
     subtitle: 'Badan, leher, lalu ekor',
+    contentVersion: '1.1.0',
     colorRegions: [
       ...BODY_REGIONS,
       region('belly', 'Perut', ellipse(430, 530, 90, 36) + ' Z', BELLY),
