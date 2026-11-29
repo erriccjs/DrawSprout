@@ -62,29 +62,29 @@ export const RUMAH_GADANG_LESSON: LessonPackage = packageLesson({
   id: 'rumah-gadang',
   title: 'Rumah Gadang',
   subtitle: 'Atap melengkung, lalu dinding',
-  contentVersion: '1.1.0',
+  contentVersion: '1.2.0',
   colorRegions: [
-    region('walls', 'Dinding', box(300, 400, 400, 240), CREAM),
-    region('roof', 'Atap', 'M 300 400 Q 340 150 500 250 Q 660 150 700 400 Z', RED),
-    region('door', 'Pintu', box(455, 500, 110, 140), BROWN),
-    region('window', 'Jendela', box(340, 460, 80, 80), BLUE),
+    region('walls', 'Dinding', box(280, 420, 440, 200), CREAM),
+    region('roof', 'Atap', 'M 280 420 L 330 250 L 390 160 L 450 280 L 500 120 L 550 280 L 610 160 L 670 250 L 720 420 Z', RED),
+    region('door', 'Pintu', box(450, 480, 100, 140), BROWN),
+    region('window', 'Jendela', box(340, 470, 70, 70), BLUE),
   ],
   steps: [
     outline('walls', 'Gambar persegi besar untuk dinding.', [
-      guide('walls', box(300, 400, 400, 240)),
+      guide('walls', box(280, 420, 440, 200)),
     ], 'Ini badan rumah.'),
     outline('stilts', 'Gambar dua tiang di bawah dinding.', [
-      guide('stilt-left', 'M 380 640 L 360 710'),
-      guide('stilt-right', 'M 620 640 L 640 710'),
-    ], 'Tiang menopang rumah.'),
-    outline('roof', 'Gambar atap yang melengkung ke atas.', [
-      guide('roof', 'M 300 400 Q 340 150 500 250 Q 660 150 700 400 Z'),
-    ], 'Dua tanduk di kiri dan kanan.'),
+      guide('stilt-left', 'M 360 620 L 360 720'),
+      guide('stilt-right', 'M 640 620 L 640 720'),
+    ], 'Tiang lurus menopang rumah.'),
+    outline('roof', 'Gambar atap gonjong yang menjulang.', [
+      guide('roof', 'M 280 420 L 330 250 L 390 160 L 450 280 L 500 120 L 550 280 L 610 160 L 670 250 L 720 420 Z'),
+    ], 'Ujungnya melengkung ke atas seperti tanduk.'),
     outline('door', 'Gambar pintu di dinding.', [
-      guide('door', box(455, 500, 110, 140)),
+      guide('door', box(450, 480, 100, 140)),
     ], 'Persegi panjang di tengah bawah.'),
     outline('window', 'Gambar jendela di samping pintu.', [
-      guide('window', box(340, 460, 80, 80)),
+      guide('window', box(340, 470, 70, 70)),
     ], 'Persegi kecil di kiri.'),
     colorStep('color-walls', 'Warnai dinding.', ['walls'], CREAM, 'Isi persegi dinding.', 52),
     colorStep('color-roof', 'Warnai atap.', ['roof'], RED, 'Isi atap yang melengkung.', 40),
@@ -143,38 +143,33 @@ export const KOMODO_LESSON: LessonPackage = packageLesson({
   id: 'komodo',
   title: 'Komodo',
   subtitle: 'Badan lonjong, kepala, lalu ekor',
-  contentVersion: '1.1.0',
+  contentVersion: '1.2.0',
   colorRegions: [
-    region('body', 'Badan', `${ellipse(500, 390, 170, 78)} Z`, GREEN),
-    region('head', 'Kepala', `${ellipse(732, 390, 62, 40)} Z`, GREEN),
-    region('tail', 'Ekor', 'M 330 390 L 140 510 L 170 560 Z', BROWN),
-    region('leg-1', 'Kaki', 'M 390 466 L 426 466 L 426 560 L 390 560 Z', GREEN),
-    region('leg-2', 'Kaki', 'M 470 476 L 506 476 L 506 560 L 470 560 Z', GREEN),
-    region('leg-3', 'Kaki', 'M 560 472 L 596 472 L 596 560 L 560 560 Z', GREEN),
-    region('leg-4', 'Kaki', 'M 600 462 L 636 462 L 636 560 L 600 560 Z', GREEN),
-    region('eye', 'Mata', `${circle(755, 382, 8)} Z`, INK),
+    region('body', 'Badan', `${ellipse(470, 400, 150, 70)} Z`, GREEN),
+    region('head', 'Kepala', 'M 620 400 C 660 360 760 350 820 390 C 780 420 700 450 640 430', GREEN),
+    region('tail', 'Ekor', 'M 330 380 C 180 360 80 420 40 500 C 90 470 200 440 340 430', GREEN),
+    region('leg-1', 'Kaki', 'M 400 460 C 370 500 340 540 360 570 L 410 565 C 390 530 400 500 430 468', GREEN),
+    region('leg-2', 'Kaki', 'M 500 465 C 490 520 470 560 500 590 L 545 580 C 520 545 530 510 540 470', GREEN),
+    region('eye', 'Mata', `${circle(790, 385, 7)} Z`, INK),
   ],
   steps: [
     outline('body', 'Gambar badan lonjong untuk komodo.', [
-      guide('body', ellipse(500, 390, 170, 78)),
+      guide('body', ellipse(470, 400, 150, 70)),
     ], 'Lebih panjang ke samping.'),
-    outline('head', 'Gambar kepala di depan badan.', [
-      guide('head', ellipse(732, 390, 62, 40)),
-    ], 'Kepala lebih kecil dari badan.'),
-    outline('tail', 'Gambar ekor di belakang badan.', [
-      guide('tail', 'M 330 390 L 140 510 L 170 560 Z'),
-    ], 'Ekor menyempit ke belakang.'),
-    outline('legs', 'Gambar empat kaki di bawah badan.', [
-      guide('leg-1', 'M 390 466 L 426 466 L 426 560 L 390 560 Z'),
-      guide('leg-2', 'M 470 476 L 506 476 L 506 560 L 470 560 Z'),
-      guide('leg-3', 'M 560 472 L 596 472 L 596 560 L 560 560 Z'),
-      guide('leg-4', 'M 600 462 L 636 462 L 636 560 L 600 560 Z'),
-    ], 'Kaki pendek, berjajar.'),
+    outline('head', 'Gambar kepala berhidung di depan badan.', [
+      guide('head', 'M 620 400 C 660 360 760 350 820 390 C 780 420 700 450 640 430'),
+    ], 'Moncong menempel di depan badan.'),
+    outline('tail', 'Gambar ekor panjang di belakang.', [
+      guide('tail', 'M 330 380 C 180 360 80 420 40 500 C 90 470 200 440 340 430'),
+    ], 'Ekor menyempit, warna sama dengan badan.'),
+    outline('legs', 'Gambar dua kaki yang menekuk.', [
+      guide('leg-1', 'M 400 460 C 370 500 340 540 360 570 L 410 565 C 390 530 400 500 430 468'),
+      guide('leg-2', 'M 500 465 C 490 520 470 560 500 590 L 545 580 C 520 545 530 510 540 470'),
+    ], 'Kaki belakang dan kaki depan, dengan telapak.'),
     outline('eye', 'Gambar mata di kepala.', [
-      guide('eye', circle(755, 382, 8)),
-    ], 'Lingkaran kecil.'),
-    colorStep('color-body', 'Warnai badan, kepala, dan kaki.', ['body', 'head', 'leg-1', 'leg-2', 'leg-3', 'leg-4'], GREEN, 'Satu warna untuk badan, kepala, dan kaki.', 48),
-    colorStep('color-tail', 'Warnai ekor.', ['tail'], BROWN, 'Isi ekor.', 32),
+      guide('eye', circle(790, 385, 7)),
+    ], 'Lingkaran kecil di dekat moncong.'),
+    colorStep('color-body', 'Warnai komodo.', ['body', 'head', 'tail', 'leg-1', 'leg-2'], GREEN, 'Satu warna untuk badan, kepala, ekor, dan kaki.', 48),
     colorStep('color-eye', 'Warnai mata.', ['eye'], INK, 'Isi mata.', 12),
   ],
 });
@@ -183,36 +178,36 @@ export const ORANGUTAN_LESSON: LessonPackage = packageLesson({
   id: 'orangutan',
   title: 'Orangutan',
   subtitle: 'Kepala bulat, lalu badan dan lengan',
-  contentVersion: '1.1.0',
+  contentVersion: '1.2.0',
   colorRegions: [
-    region('head', 'Kepala', `${circle(500, 290, 100)} Z`, BROWN),
-    region('body', 'Badan', `${ellipse(500, 500, 110, 120)} Z`, BROWN),
-    region('arm-left', 'Lengan kiri', `${ellipse(370, 500, 36, 80)} Z`, BROWN),
-    region('arm-right', 'Lengan kanan', `${ellipse(630, 500, 36, 80)} Z`, BROWN),
-    region('face', 'Wajah', `${circle(500, 300, 48)} Z`, SKIN),
-    region('eye-left', 'Mata kiri', `${circle(478, 290, 8)} Z`, INK),
-    region('eye-right', 'Mata kanan', `${circle(522, 290, 8)} Z`, INK),
+    region('head', 'Kepala', `${circle(500, 260, 100)} Z`, BROWN),
+    region('body', 'Badan', `${ellipse(500, 490, 110, 130)} Z`, BROWN),
+    region('arm-left', 'Lengan kiri', 'M 395 430 C 250 500 160 640 190 740 L 245 745 C 210 630 300 520 420 455', BROWN),
+    region('arm-right', 'Lengan kanan', 'M 605 430 C 750 500 840 640 810 740 L 755 745 C 790 630 700 520 580 455', BROWN),
+    region('face', 'Wajah', `${circle(500, 270, 46)} Z`, SKIN),
+    region('eye-left', 'Mata kiri', `${circle(480, 262, 8)} Z`, INK),
+    region('eye-right', 'Mata kanan', `${circle(520, 262, 8)} Z`, INK),
   ],
   steps: [
     outline('head', 'Gambar lingkaran besar untuk kepala.', [
-      guide('head', circle(500, 290, 100)),
+      guide('head', circle(500, 260, 100)),
     ], 'Kepala di atas.'),
     outline('body', 'Gambar badan di bawah kepala.', [
-      guide('body', ellipse(500, 500, 110, 120)),
-    ], 'Badan lebih besar dari kepala.'),
-    outline('arms', 'Gambar dua lengan di samping badan.', [
-      guide('arm-left', ellipse(370, 500, 36, 80)),
-      guide('arm-right', ellipse(630, 500, 36, 80)),
-    ], 'Lengan panjang di kiri dan kanan.'),
+      guide('body', ellipse(500, 490, 110, 130)),
+    ], 'Badan menempel di bawah kepala.'),
+    outline('arms', 'Gambar dua lengan panjang ke bawah.', [
+      guide('arm-left', 'M 395 430 C 250 500 160 640 190 740 L 245 745 C 210 630 300 520 420 455'),
+      guide('arm-right', 'M 605 430 C 750 500 840 640 810 740 L 755 745 C 790 630 700 520 580 455'),
+    ], 'Lengan orangutan lebih panjang dari badan.'),
     outline('face', 'Gambar wajah di dalam kepala.', [
-      guide('face', circle(500, 300, 48)),
+      guide('face', circle(500, 270, 46)),
     ], 'Lingkaran lebih kecil di dalam kepala.'),
     outline('eyes', 'Gambar dua mata.', [
-      guide('eye-left', circle(478, 290, 8)),
-      guide('eye-right', circle(522, 290, 8)),
+      guide('eye-left', circle(480, 262, 8)),
+      guide('eye-right', circle(520, 262, 8)),
     ], 'Dua lingkaran kecil.'),
     outline('mouth', 'Gambar senyum kecil.', [
-      guide('mouth', 'M 475 320 Q 500 340 525 320'),
+      guide('mouth', 'M 478 292 Q 500 310 522 292'),
     ], 'Satu lengkung pendek.'),
     colorStep('color-fur', 'Warnai bulu.', ['head', 'body', 'arm-left', 'arm-right'], BROWN, 'Kepala, badan, lalu kedua lengan.', 48),
     colorStep('color-face', 'Warnai wajah.', ['face'], SKIN, 'Isi lingkaran wajah.', 28),
@@ -224,39 +219,40 @@ export const BECAK_LESSON: LessonPackage = packageLesson({
   id: 'becak',
   title: 'Becak',
   subtitle: 'Tempat duduk, kap, lalu tiga roda',
-  contentVersion: '1.1.0',
+  contentVersion: '1.2.0',
   colorRegions: [
-    region('cabin', 'Badan', box(340, 250, 340, 180), GREEN),
-    region('hood', 'Kap', 'M 360 240 Q 510 80 660 240 L 660 250 L 360 250 Z', RED),
-    region('seat', 'Jok', box(400, 300, 160, 70), BROWN),
-    region('wheel-back', 'Roda belakang', `${circle(280, 560, 48)} Z`, INK),
-    region('wheel-mid', 'Roda tengah', `${circle(510, 468, 48)} Z`, INK),
-    region('wheel-front', 'Roda depan', `${circle(760, 560, 48)} Z`, INK),
+    region('cabin', 'Tempat duduk', box(150, 280, 420, 170), GREEN),
+    region('hood', 'Kap', 'M 180 280 Q 360 70 540 280 Z', RED),
+    region('seat', 'Jok penumpang', box(230, 330, 200, 60), BROWN),
+    region('saddle', 'Jok pengayuh', 'M 690 300 Q 760 270 800 310 L 790 340 Q 740 330 700 340 Z', BROWN),
+    region('wheel-mid', 'Roda depan kiri', `${circle(250, 490, 40)} Z`, INK),
+    region('wheel-front', 'Roda depan kanan', `${circle(450, 490, 40)} Z`, INK),
+    region('wheel-back', 'Roda pengayuh', `${circle(820, 500, 48)} Z`, INK),
   ],
   steps: [
-    outline('cabin', 'Gambar kotak untuk tempat duduk.', [
-      guide('cabin', box(340, 250, 340, 180)),
-    ], 'Badan becak.'),
-    outline('hood', 'Gambar kap di atas kotak.', [
-      guide('hood', 'M 360 240 Q 510 80 660 240 L 660 250 L 360 250 Z'),
-    ], 'Lengkung seperti atap.'),
-    outline('seat', 'Gambar jok di dalam kotak.', [
-      guide('seat', box(400, 300, 160, 70)),
-    ], 'Persegi kecil di dalam.'),
-    outline('wheels', 'Gambar tiga roda di bawah.', [
-      guide('wheel-back', circle(280, 560, 48)),
-      guide('wheel-mid', circle(510, 468, 48)),
-      guide('wheel-front', circle(760, 560, 48)),
-    ], 'Roda belakang, tengah, dan depan.'),
-    outline('fork', 'Gambar garis dari badan ke setiap roda.', [
-      guide('fork', 'M 680 430 L 760 530'),
-      guide('axle-back', 'M 400 430 L 280 530'),
-      guide('post-mid', 'M 510 430 L 510 470'),
-    ], 'Satu garis ke roda depan, satu ke roda belakang, satu ke roda tengah.'),
-    colorStep('color-cabin', 'Warnai badan.', ['cabin'], GREEN, 'Isi kotak.', 44),
+    outline('cabin', 'Gambar kotak tempat duduk penumpang.', [
+      guide('cabin', box(150, 280, 420, 170)),
+    ], 'Kotak besar di depan.'),
+    outline('hood', 'Gambar kap di atas tempat duduk.', [
+      guide('hood', 'M 180 280 Q 360 70 540 280 Z'),
+    ], 'Atap lengkung menempel di atas kotak.'),
+    outline('seat', 'Gambar jok penumpang dan jok pengayuh.', [
+      guide('seat', box(230, 330, 200, 60)),
+      guide('saddle', 'M 690 300 Q 760 270 800 310 L 790 340 Q 740 330 700 340 Z'),
+    ], 'Jok di dalam kotak, dan sadel di belakang.'),
+    outline('wheels', 'Gambar dua roda depan dan roda pengayuh.', [
+      guide('wheel-mid', circle(250, 490, 40)),
+      guide('wheel-front', circle(450, 490, 40)),
+      guide('wheel-back', circle(820, 500, 48)),
+    ], 'Dua roda di bawah kotak, satu roda di belakang.'),
+    outline('fork', 'Gambar rangka sepeda di belakang.', [
+      guide('fork', 'M 570 400 L 820 452'),
+      guide('post-mid', 'M 740 340 L 740 420'),
+    ], 'Garis dari kotak ke roda pengayuh, dan tiang sadel.'),
+    colorStep('color-cabin', 'Warnai tempat duduk.', ['cabin'], GREEN, 'Isi kotak penumpang.', 44),
     colorStep('color-hood', 'Warnai kap.', ['hood'], RED, 'Isi atap lengkung.', 32),
-    colorStep('color-seat', 'Warnai jok.', ['seat'], BROWN, 'Isi jok.', 24),
-    colorStep('color-wheels', 'Warnai tiga roda.', ['wheel-back', 'wheel-mid', 'wheel-front'], INK, 'Satu warna untuk semua roda.', 28),
+    colorStep('color-seat', 'Warnai jok.', ['seat', 'saddle'], BROWN, 'Jok penumpang, lalu sadel.', 24),
+    colorStep('color-wheels', 'Warnai roda.', ['wheel-mid', 'wheel-front', 'wheel-back'], INK, 'Dua roda depan dan roda pengayuh.', 28),
   ],
 });
 
@@ -264,34 +260,34 @@ export const ONDEL_LESSON: LessonPackage = packageLesson({
   id: 'ondel-ondel',
   title: 'Ondel-ondel',
   subtitle: 'Badan tinggi, kepala bulat, lalu mahkota',
-  contentVersion: '1.1.0',
+  contentVersion: '1.2.0',
   colorRegions: [
-    region('body', 'Badan', box(400, 300, 200, 380), RED),
-    region('head', 'Kepala', `${circle(500, 240, 80)} Z`, SKIN),
-    region('crown', 'Mahkota', 'M 430 170 L 500 100 L 570 170 Z', GOLD),
-    region('eye-left', 'Mata kiri', `${circle(470, 235, 10)} Z`, INK),
-    region('eye-right', 'Mata kanan', `${circle(530, 235, 10)} Z`, INK),
-    region('arm-left', 'Lengan kiri', box(360, 340, 50, 160), RED),
-    region('arm-right', 'Lengan kanan', box(590, 340, 50, 160), RED),
+    region('body', 'Sarung', 'M 500 360 L 330 660 L 670 660 Z', RED),
+    region('head', 'Kepala', `${circle(500, 250, 110)} Z`, SKIN),
+    region('crown', 'Kembang kelapa', 'M 500 140 L 420 40 L 470 70 M 500 140 L 500 20 L 545 55 M 500 140 L 590 45 L 545 80', GOLD),
+    region('eye-left', 'Mata kiri', `${circle(460, 245, 12)} Z`, INK),
+    region('eye-right', 'Mata kanan', `${circle(540, 245, 12)} Z`, INK),
+    region('arm-left', 'Lengan kiri', 'M 455 420 C 320 450 250 540 270 640 L 315 645 C 295 545 360 470 490 450', RED),
+    region('arm-right', 'Lengan kanan', 'M 545 420 C 680 450 750 540 730 640 L 685 645 C 705 545 640 470 510 450', RED),
   ],
   steps: [
-    outline('body', 'Gambar persegi tinggi untuk badan.', [
-      guide('body', box(400, 300, 200, 380)),
-    ], 'Ini pakaian ondel-ondel.'),
-    outline('head', 'Gambar kepala bulat di atas badan.', [
-      guide('head', circle(500, 240, 80)),
-    ], 'Lingkaran di atas pakaian.'),
-    outline('crown', 'Gambar mahkota di atas kepala.', [
-      guide('crown', 'M 430 170 L 500 100 L 570 170 Z'),
-    ], 'Segitiga di atas kepala.'),
-    outline('eyes', 'Gambar dua mata.', [
-      guide('eye-left', circle(470, 235, 10)),
-      guide('eye-right', circle(530, 235, 10)),
-    ], 'Dua lingkaran kecil di wajah.'),
-    outline('arms', 'Gambar dua lengan di samping badan.', [
-      guide('arm-left', box(360, 340, 50, 160)),
-      guide('arm-right', box(590, 340, 50, 160)),
-    ], 'Lengan di kiri dan kanan.'),
+    outline('body', 'Gambar sarung yang melebar ke bawah.', [
+      guide('body', 'M 500 360 L 330 660 L 670 660 Z'),
+    ], 'Lebar di bawah, lancip di pinggang.'),
+    outline('head', 'Gambar wajah bulat yang besar.', [
+      guide('head', circle(500, 250, 110)),
+    ], 'Kepala ondel-ondel lebih besar dari badan.'),
+    outline('crown', 'Gambar kembang kelapa di atas kepala.', [
+      guide('crown', 'M 500 140 L 420 40 L 470 70 M 500 140 L 500 20 L 545 55 M 500 140 L 590 45 L 545 80'),
+    ], 'Tiga daun menempel di atas kepala.'),
+    outline('eyes', 'Gambar dua mata di wajah.', [
+      guide('eye-left', circle(460, 245, 12)),
+      guide('eye-right', circle(540, 245, 12)),
+    ], 'Dua lingkaran di wajah yang besar.'),
+    outline('arms', 'Gambar dua lengan di samping sarung.', [
+      guide('arm-left', 'M 455 420 C 320 450 250 540 270 640 L 315 645 C 295 545 360 470 490 450'),
+      guide('arm-right', 'M 545 420 C 680 450 750 540 730 640 L 685 645 C 705 545 640 470 510 450'),
+    ], 'Lengan di luar sarung, menempel di samping.'),
     colorStep('color-body', 'Warnai pakaian dan lengan.', ['body', 'arm-left', 'arm-right'], RED, 'Isi badan, lalu kedua lengan.', 48),
     colorStep('color-head', 'Warnai wajah.', ['head'], SKIN, 'Isi lingkaran kepala.', 32),
     colorStep('color-crown', 'Warnai mahkota.', ['crown'], GOLD, 'Isi segitiga.', 24),
@@ -303,32 +299,34 @@ export const PINISI_LESSON: LessonPackage = packageLesson({
   id: 'perahu-pinisi',
   title: 'Pinisi',
   subtitle: 'Lambung perahu, lalu tiang dan layar',
-  contentVersion: '1.1.0',
+  contentVersion: '1.2.0',
   colorRegions: [
-    region('hull', 'Lambung', 'M 160 460 L 840 420 L 800 530 L 200 550 Z', BROWN),
-    region('cabin', 'Kabin', 'M 400 445.9 L 560 436.5 L 560 330 L 400 330 Z', CREAM),
-    region('sail-main', 'Layar besar', 'M 490 160 L 680 220 L 490 280 Z', CREAM),
-    region('sail-front', 'Layar depan', 'M 470 170 L 280 230 L 470 270 Z', CREAM),
+    region('hull', 'Lambung', 'M 80 520 L 900 400 L 840 510 L 140 570 Z', BROWN),
+    region('sail-main', 'Layar utama atas', 'M 520 120 L 340 145 L 340 250 L 520 235 Z', CREAM),
+    region('sail-main-low', 'Layar utama bawah', 'M 520 260 L 360 285 L 360 400 L 520 385 Z', CREAM),
+    region('sail-front', 'Layar haluan atas', 'M 700 100 L 860 140 L 860 230 L 700 210 Z', CREAM),
+    region('sail-front-low', 'Layar haluan bawah', 'M 700 250 L 850 285 L 850 370 L 700 350 Z', CREAM),
   ],
   steps: [
-    outline('hull', 'Gambar lambung perahu.', [
-      guide('hull', 'M 160 460 L 840 420 L 800 530 L 200 550 Z'),
-    ], 'Panjang di atas air, lebih sempit di bawah.'),
-    outline('cabin', 'Gambar kabin di atas lambung.', [
-      guide('cabin', 'M 400 445.9 L 560 436.5 L 560 330 L 400 330 Z'),
-    ], 'Kotak kecil di tengah.'),
-    outline('mast', 'Gambar tiang ke atas.', [
-      guide('mast', 'M 480 330 L 480 140'),
-    ], 'Satu garis tegak.'),
-    outline('sail-main', 'Gambar layar besar di kanan tiang.', [
-      guide('sail-main', 'M 490 160 L 680 220 L 490 280 Z'),
-    ], 'Segitiga di samping tiang.'),
-    outline('sail-front', 'Gambar layar depan di kiri tiang.', [
-      guide('sail-front', 'M 470 170 L 280 230 L 470 270 Z'),
-    ], 'Segitiga yang lebih kecil.'),
+    outline('hull', 'Gambar lambung perahu yang melengkung.', [
+      guide('hull', 'M 80 520 L 900 400 L 840 510 L 140 570 Z'),
+    ], 'Haluan di kanan lebih tinggi.'),
+    outline('mast', 'Gambar tiang utama.', [
+      guide('mast', 'M 520 456 L 520 80'),
+    ], 'Tiang tinggi di tengah, menempel di geladak.'),
+    outline('mast-fore', 'Gambar tiang haluan.', [
+      guide('mast-fore', 'M 700 429 L 700 60'),
+    ], 'Tiang kedua, lebih ke depan.'),
+    outline('sail-main', 'Gambar dua layar pada tiang utama.', [
+      guide('sail-main', 'M 520 120 L 340 145 L 340 250 L 520 235 Z'),
+      guide('sail-main-low', 'M 520 260 L 360 285 L 360 400 L 520 385 Z'),
+    ], 'Layar tinggi, satu di atas dan satu di bawah.'),
+    outline('sail-front', 'Gambar dua layar pada tiang haluan.', [
+      guide('sail-front', 'M 700 100 L 860 140 L 860 230 L 700 210 Z'),
+      guide('sail-front-low', 'M 700 250 L 850 285 L 850 370 L 700 350 Z'),
+    ], 'Layar di depan, tidak menembus tiang.'),
     colorStep('color-hull', 'Warnai lambung.', ['hull'], BROWN, 'Isi badan perahu.', 48),
-    colorStep('color-cabin', 'Warnai kabin.', ['cabin'], CREAM, 'Isi kotak.', 28),
-    colorStep('color-sails', 'Warnai kedua layar.', ['sail-main', 'sail-front'], CREAM, 'Layar besar, lalu layar depan.', 32),
+    colorStep('color-sails', 'Warnai layar.', ['sail-main', 'sail-main-low', 'sail-front', 'sail-front-low'], CREAM, 'Empat layar, satu warna.', 32),
   ],
 });
 

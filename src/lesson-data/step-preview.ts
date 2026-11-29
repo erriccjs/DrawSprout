@@ -74,15 +74,28 @@ export function colourStepFills(
   lesson: Pick<LessonPackage, 'steps' | 'colorRegions'>,
   throughIndex: number,
 ): PreviewFill[] {
-  const fills: PreviewFill[] = [];
+  const rows: { fill: PreviewFill; depth: number }[] = [];
   for (const item of lesson.steps.slice(0, throughIndex + 1)) {
     if (item.phase !== 'color') continue;
     for (const region of lesson.colorRegions) {
       if (!item.colorRegionIds.includes(region.id)) continue;
-      fills.push({ id: `${item.id}-${region.id}`, d: region.d, fill: item.toolPreset.color });
+      rows.push({
+        depth: outlineDepth(lesson, region.id),
+        fill: { id: `${item.id}-${region.id}`, d: region.d, fill: item.toolPreset.color },
+      });
     }
   }
-  return fills;
+  rows.sort((left, right) => left.depth - right.depth);
+  return rows.map((row) => row.fill);
+}
+
+function outlineDepth(lesson: Pick<LessonPackage, 'steps'>, regionId: string): number {
+  const names = [regionId, regionId.replace(/^fur-/, '')];
+  let depth = -1;
+  lesson.steps.forEach((step, index) => {
+    if (step.guidePaths.some((guide) => names.includes(guide.id))) depth = index;
+  });
+  return depth;
 }
 
 function strokesFor(steps: readonly LessonStep[], stepIndex: number, step: LessonStep): PreviewStroke[] {

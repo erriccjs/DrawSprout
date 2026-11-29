@@ -10,19 +10,19 @@ import type { CategoryLesson } from '../types';
 const FUR = '#d7b48a';
 const PINK = '#f2a6b3';
 
-const BODY = ellipse(450, 520, 155, 140);
-const HEAD = circle(600, 370, 90);
-const EAR_FRONT = 'M 630 320 C 620 170 665 50 705 65 C 740 85 710 210 660 345 Z';
-const EAR_BACK = 'M 575 300 C 540 160 575 40 615 48 C 650 60 655 190 620 320 Z';
-const INNER_FRONT = 'M 650 300 C 648 200 678 115 700 125 C 720 140 698 230 668 325 Z';
-const INNER_BACK = 'M 590 290 C 568 190 590 110 615 115 C 638 125 640 200 625 305 Z';
+const BODY = ellipse(430, 530, 150, 125);
+const HEAD = circle(590, 420, 82);
+const EAR_FRONT = 'M 620 350 C 660 200 720 120 735 170 C 720 250 670 330 640 355';
+const EAR_BACK = 'M 560 345 C 540 200 590 100 620 150 C 640 210 620 320 585 350';
+const INNER_FRONT = 'M 630 345 C 660 230 700 170 710 200 C 695 260 665 330 645 348';
+const INNER_BACK = 'M 570 340 C 555 230 590 160 610 190 C 620 240 610 320 590 345';
 const TAIL = circle(340, 490, 40);
-const PAW_FRONT = ellipse(548, 640, 48, 28);
+const PAW_FRONT = ellipse(530, 648, 50, 22);
 const PAW_BACK = ellipse(400, 662, 78, 26);
-const EYE = circle(640, 350, 12);
-const PUPIL = circle(644, 352, 5);
-const NOSE = circle(682, 398, 11);
-const MOUTH = 'M 672 414 Q 640 440 612 416';
+const EYE = circle(615, 410, 11);
+const PUPIL = circle(619, 412, 5);
+const NOSE = circle(655, 445, 10);
+const MOUTH = 'M 648 460 Q 620 482 598 462';
 
 const FUR_REGIONS = ['body', 'head', 'ear-front', 'ear-back', 'tail', 'paw-front', 'paw-back'];
 const PINK_REGIONS = ['inner-front', 'inner-back', 'nose'];
@@ -41,7 +41,7 @@ export const RABBIT_CATEGORY: CategoryLesson = {
     id: 'rabbit',
     title: 'Kelinci',
     subtitle: 'Badan bulat, kepala, lalu telinga panjang',
-    contentVersion: '1.1.0',
+    contentVersion: '1.2.0',
     colorRegions: [
       region('body', 'Badan', `${BODY} Z`, FUR),
       region('head', 'Kepala', `${HEAD} Z`, FUR),

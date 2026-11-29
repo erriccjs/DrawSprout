@@ -10,16 +10,16 @@ import type { CategoryLesson } from '../types';
 const GREEN = '#6f9b4a';
 const BELLY = '#d7e6b0';
 
-const BODY = ellipse(430, 500, 155, 95);
-const NECK = 'M 545 470 L 700 250 L 760 275 L 610 510 Z';
-const HEAD = ellipse(770, 260, 58, 34);
-const TAIL = 'M 285 505 C 160 520 70 610 40 700';
-const LEG_FRONT = 'M 500 560 L 488 690 Q 530 712 572 688 L 555 552 Z';
-const LEG_BACK = 'M 320 565 L 300 692 Q 345 716 392 688 L 375 555 Z';
-const PLATE_A = 'M 360 420 L 390 350 L 420 420 Z';
-const PLATE_B = 'M 450 415 L 480 345 L 510 415 Z';
-const EYE = circle(790, 250, 6);
-const PUPIL = circle(792, 251, 3);
+const BODY = ellipse(430, 520, 150, 90);
+const NECK = 'M 545 455 C 620 380 700 300 760 250 L 800 275 C 730 340 640 430 575 500';
+const HEAD = ellipse(830, 255, 48, 28);
+const TAIL = 'M 300 510 C 180 520 70 600 40 700 L 110 730 C 150 620 250 560 330 555';
+const LEG_FRONT = 'M 500 600 L 488 720 L 560 720 L 548 600';
+const LEG_BACK = 'M 330 605 L 312 725 L 390 725 L 375 600';
+const PLATE_A = 'M 370 445 L 400 340 L 430 448';
+const PLATE_B = 'M 455 440 L 490 330 L 520 442';
+const EYE = circle(848, 248, 6);
+const PUPIL = circle(850, 249, 3);
 
 const BODY_REGIONS = [
   region('body', 'Badan', `${BODY} Z`, GREEN),
@@ -45,7 +45,7 @@ export const DINOSAUR_CATEGORY: CategoryLesson = {
     id: 'dinosaur',
     title: 'Dinosaurus',
     subtitle: 'Badan, leher, lalu ekor',
-    contentVersion: '1.1.0',
+    contentVersion: '1.2.0',
     colorRegions: [
       ...BODY_REGIONS,
       region('belly', 'Perut', ellipse(430, 530, 90, 36) + ' Z', BELLY),

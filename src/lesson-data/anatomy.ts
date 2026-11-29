@@ -47,7 +47,7 @@ export const ANATOMY: Readonly<Record<string, Anatomy>> = {
   },
   komodo: {
     inside: [{ marks: ['eye'], parents: ['head'] }],
-    joins: [['body', 'head'], ['body', 'tail'], ['body', 'leg-1'], ['body', 'leg-2'], ['body', 'leg-3'], ['body', 'leg-4']],
+    joins: [['body', 'head'], ['body', 'tail'], ['body', 'leg-1'], ['body', 'leg-2']],
   },
   orangutan: {
     inside: [{ marks: ['eye-left', 'eye-right', 'face'], parents: ['head'] }],
@@ -58,7 +58,7 @@ export const ANATOMY: Readonly<Record<string, Anatomy>> = {
     joins: [['body', 'head'], ['head', 'crown'], ['body', 'arm-left'], ['body', 'arm-right']],
   },
   'perahu-pinisi': {
-    joins: [['hull', 'cabin'], ['cabin', 'mast'], ['mast', 'sail-main'], ['mast', 'sail-front']],
+    joins: [['hull', 'mast'], ['hull', 'mast-fore'], ['mast', 'sail-main'], ['mast-fore', 'sail-front']],
     inside: [],
   },
   'rumah-gadang': {
@@ -67,7 +67,7 @@ export const ANATOMY: Readonly<Record<string, Anatomy>> = {
   },
   becak: {
     inside: [{ marks: ['seat'], parents: ['cabin'] }],
-    joins: [['cabin', 'hood'], ['cabin', 'wheel-mid'], ['fork', 'wheel-front'], ['axle-back', 'wheel-back'], ['post-mid', 'wheel-mid']],
+    joins: [['cabin', 'hood'], ['cabin', 'wheel-mid'], ['cabin', 'wheel-front'], ['fork', 'wheel-back']],
   },
   'batik-kawung': {
     inside: [{ marks: ['petal-n', 'petal-e', 'petal-s', 'petal-w', 'seed', 'dot-ne', 'dot-se', 'dot-sw', 'dot-nw'], parents: ['ring'] }],

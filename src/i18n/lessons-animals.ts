@@ -33,8 +33,9 @@ export const ANIMAL_LESSON_EN: Readonly<Record<string, LessonEnglish>> = {
       legs: { instruction: 'Draw two legs.', hint: 'The back leg first, then the front leg.' },
       tail: { instruction: 'Draw the tail and the tuft.', hint: 'A long tail, then a circle at the end.' },
       face: { instruction: 'Draw the eye, the nose, and the mouth.', hint: 'Eye on the head, nose at the front, mouth below it.' },
-      'color-mane': { instruction: 'Colour the mane.', hint: 'The mane and the tuft. The head gets the fur colour next.' },
-      'color-fur': { instruction: 'Colour the fur.', hint: 'Body, head, ear, legs, and tail.' },
+      'color-mane': { instruction: 'Colour the mane.', hint: 'The mane covers the shoulder. The tuft matches it.' },
+      'color-body': { instruction: 'Colour the body, the legs, and the tail.', hint: 'The body first, then the legs and the tail.' },
+      'color-head': { instruction: 'Colour the head and the ear.', hint: 'The head sits inside the mane.' },
       'color-nose': { instruction: 'Colour the nose.', hint: 'The nose is small.' },
     },
     regions: {
@@ -142,14 +143,14 @@ export const ANIMAL_LESSON_EN: Readonly<Record<string, LessonEnglish>> = {
       bill: { instruction: 'Draw the wide bill.', hint: 'An oval bill on the face.' },
       wing: { instruction: 'Draw the wing.', hint: 'A wing on the side of the body.' },
       tail: { instruction: 'Draw the tail.', hint: 'A short tail at the back.' },
-      foot: { instruction: 'Draw the foot.', hint: 'A webbed foot under the body.' },
+      foot: { instruction: 'Draw two feet.', hint: 'Two webbed feet under the body.' },
       face: { instruction: 'Draw the eye.', hint: 'An eye on the head.' },
       'color-feathers': { instruction: 'Colour the feathers.', hint: 'Body, head, and wing.' },
       'color-bill': { instruction: 'Colour the bill.', hint: 'The wide bill.' },
       'color-foot': { instruction: 'Colour the foot.', hint: 'The webbed foot.' },
     },
     regions: {
-      body: 'Body', head: 'Head', wing: 'Wing', bill: 'Bill', foot: 'Foot',
+      body: 'Body', head: 'Head', wing: 'Wing', bill: 'Bill', foot: 'Foot', 'foot-far': 'Far foot',
     },
   },
   horse: {
