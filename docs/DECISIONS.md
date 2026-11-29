@@ -723,10 +723,10 @@ is still a user gesture. A stroke does not. *Layar penuh* asks again, and
 leaves fullscreen when it is already on. If fullscreen, rotation, or the
 browser chrome changes the screen while a stroke is in progress, that stroke
 is discarded and the canvas is measured again before the next one. The
-manifest `display` is `fullscreen`, and `display_override` is `fullscreen`
-then `standalone`. A browser that does not implement fullscreen display uses
-standalone. A copy that is already installed keeps the display mode it was
-installed with.
+manifest `display` is `standalone`, which a Play Trusted Web Activity requires.
+Opening a picture still asks for the Fullscreen API during that tap. A copy
+that was installed while the manifest said fullscreen keeps the display mode
+it was installed with until it is installed again.
 
 **What the page cannot do.** Android gesture navigation is handled by the
 system. `preventDefault`, `touch-action`, and a dead zone do not cancel a

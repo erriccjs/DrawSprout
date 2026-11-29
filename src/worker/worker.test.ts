@@ -21,7 +21,10 @@ describe('worker routing', () => {
   it('keeps the static shell on the assets binding and only owns /api', async () => {
     const config = readFileSync(path.join(process.cwd(), 'wrangler.jsonc'), 'utf8');
     expect(config).toContain('"main": "src/worker/index.ts"');
-    expect(config).toContain('"run_worker_first": ["/api/*"]');
+    expect(config).toContain('"/.well-known/assetlinks.json"');
+    expect(config).toContain('"/privacy"');
+    expect(config).toContain('"/flyer"');
+    expect(config).toContain('"/api/*"');
     expect(config).toContain('"not_found_handling": "single-page-application"');
     expect(config).toContain('"previews": {');
     expect(config).toContain('"name": "PAID_RATE_LIMIT"');

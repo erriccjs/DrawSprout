@@ -5,6 +5,7 @@
 import { useEffect, useState } from 'react';
 import { getPlayableLesson } from '../categories/library';
 import { loadDaily, localDayNumber, visibleStreak } from '../daily/challenge';
+import { whatsAppShareUrl } from '../distribution/site';
 import { useI18n } from '../i18n/context';
 import { presentLesson } from '../i18n/present';
 import type { LessonStamp, SavedArtworkSummary, SessionStore } from '../persistence/types';
@@ -60,6 +61,9 @@ export function ParentDashboard({ store, onClose }: ParentDashboardProps) {
       <p>{t('parentTime')}</p>
       <h2>{t('parentPrivacyTitle')}</h2>
       <p>{t('parentPrivacyBody')}</p>
+      <p><a href="/privacy">{t('privacyPolicy')}</a></p>
+      <p><a href={whatsAppShareUrl()} rel="noopener">{t('shareOnWhatsApp')}</a></p>
+      <p><a href="/flyer">{t('printPoster')}</a></p>
       <div className="button-row">
         <button type="button" className="button" onClick={onClose}>{t('back')}</button>
       </div>
