@@ -59,6 +59,32 @@ export function stepPreview(
   };
 }
 
+/**
+ * The finished example on the choosing screen and in a pack.
+ * Its fills are the colour steps, in order: one step colour, that step's regions.
+ */
+export function finishedSample(
+  lesson: Pick<LessonPackage, 'steps' | 'colorRegions'>,
+): StepPreview {
+  return stepPreview(lesson, Math.max(0, lesson.steps.length - 1));
+}
+
+/** Colour already laid down by the steps up to and including `throughIndex`. */
+export function colourStepFills(
+  lesson: Pick<LessonPackage, 'steps' | 'colorRegions'>,
+  throughIndex: number,
+): PreviewFill[] {
+  const fills: PreviewFill[] = [];
+  for (const item of lesson.steps.slice(0, throughIndex + 1)) {
+    if (item.phase !== 'color') continue;
+    for (const region of lesson.colorRegions) {
+      if (!item.colorRegionIds.includes(region.id)) continue;
+      fills.push({ id: `${item.id}-${region.id}`, d: region.d, fill: item.toolPreset.color });
+    }
+  }
+  return fills;
+}
+
 function strokesFor(steps: readonly LessonStep[], stepIndex: number, step: LessonStep): PreviewStroke[] {
   const strokes: PreviewStroke[] = [];
   const through = step.phase === 'color' ? steps.length : stepIndex + 1;
@@ -87,14 +113,7 @@ function fillsFor(
   step: LessonStep,
 ): PreviewFill[] {
   if (step.phase !== 'color') return [];
-  const fills: PreviewFill[] = [];
-  for (const item of lesson.steps.slice(0, stepIndex + 1)) {
-    if (item.phase !== 'color') continue;
-    for (const region of lesson.colorRegions) {
-      if (!item.colorRegionIds.includes(region.id)) continue;
-      fills.push({ id: `${item.id}-${region.id}`, d: region.d, fill: item.toolPreset.color });
-    }
-  }
+  const fills: PreviewFill[] = colourStepFills(lesson, stepIndex);
   const later = new Set(lesson.steps.slice(stepIndex + 1).flatMap((item) => item.colorRegionIds));
   for (const region of lesson.colorRegions) {
     if (!later.has(region.id)) continue;

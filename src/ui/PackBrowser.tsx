@@ -9,7 +9,7 @@
 import { useEffect, useState } from 'react';
 import { useI18n } from '../i18n/context';
 import { presentLesson } from '../i18n/present';
-import { PREVIEW_INK, stepPreview } from '../lesson-data/step-preview';
+import { finishedSample, PREVIEW_INK } from '../lesson-data/step-preview';
 import type { LessonPackage } from '../lesson-data/schema';
 import { PACKS, lessonsIn, type ContentPack } from '../packs/catalogue';
 import {
@@ -170,7 +170,7 @@ export function PackBrowser({ disabled, onSelect }: PackBrowserProps) {
 }
 
 function FinishedMark({ lesson }: { readonly lesson: LessonPackage }) {
-  const preview = stepPreview(lesson, Math.max(0, lesson.steps.length - 1));
+  const preview = finishedSample(lesson);
   return (
     <svg className="lesson-picker__picture" viewBox={`0 0 ${lesson.coordinateSpace.width} ${lesson.coordinateSpace.height}`} aria-hidden="true">
       {preview.fills.map((fill) => (

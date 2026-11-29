@@ -18,7 +18,7 @@ import { LanguageSwitch } from '../i18n/LanguageSwitch';
 import { useI18n } from '../i18n/context';
 import { say } from '../i18n/generated';
 import { presentLesson } from '../i18n/present';
-import { PREVIEW_INK, stepPreview } from '../lesson-data/step-preview';
+import { finishedSample, PREVIEW_INK } from '../lesson-data/step-preview';
 import type { LessonPackage } from '../lesson-data/schema';
 import type { MessageKey } from '../i18n/messages';
 import type { PhotoLessonRecord } from '../persistence/photo-lesson-store';
@@ -418,7 +418,7 @@ function themeKey(theme: ThemeId): MessageKey {
 /** The finished coloured drawing, used as the tile picture. */
 function LessonPicture({ lesson }: { readonly lesson: LessonPackage }) {
   const { t } = useI18n();
-  const preview = stepPreview(lesson, Math.max(0, lesson.steps.length - 1));
+  const preview = finishedSample(lesson);
   return (
     <svg
       className="lesson-picker__picture"

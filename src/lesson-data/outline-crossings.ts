@@ -4,6 +4,12 @@
  * A junction is allowed: one stroke ends on another. A crossing is not: the
  * intersection sits in the middle of both strokes. Construction lines may
  * cross, but their samples have to sit inside a colour fill.
+ *
+ * Two closed outlines that meet gain a vertex at the meeting point. Both
+ * shapes stay whole, because those outlines are the edges of the colour
+ * regions. Throwing the overlap away left a stub, and the colour step still
+ * filled the original region, so the sample no longer matched the step. An
+ * open stroke that runs through a closed shape is trimmed so it ends on it.
  */
 
 import type { LessonPackage } from './schema';
@@ -159,8 +165,10 @@ function repairOutlines(paths: readonly { id: string; d: string }[]): Map<string
         if (other.id === path.id) continue;
         const theirs = contours.get(other.id) ?? [];
         if (closed.get(path.id) && closed.get(other.id)) {
-          if (areaOf(mine) + 1 < areaOf(theirs)) continue;
-          next = cutClosedByFront(next, theirs);
+          // Keep the whole outline. A new vertex at the meeting point is a
+          // junction, so the crossing is gone and the colour fill still has
+          // its edge.
+          next = insertJunctions(next, theirs);
         } else if (!closed.get(path.id) && closed.get(other.id)) {
           next = keepOutside(next, theirs);
         } else if (!closed.get(path.id) && !closed.get(other.id)) {
@@ -183,22 +191,16 @@ function repairOutlines(paths: readonly { id: string; d: string }[]): Map<string
   }
   const result = new Map<string, string>();
   if (!changed) return result;
+  const original = new Map(paths.map((path) => [path.id, serialize(flattenContours(path.d))]));
   for (const path of paths) {
     const next = contours.get(path.id) ?? [];
     const d = serialize(next);
-    if (d.length > 0 && d !== path.d) result.set(path.id, d);
+    // A curve and the polyline of its own samples are the same ink. Rewriting
+    // every outline whenever one stroke changed made the sample lines leave
+    // the colour regions, which are still the authored curves.
+    if (d.length > 0 && d !== original.get(path.id)) result.set(path.id, d);
   }
   return result;
-}
-
-function cutClosedByFront(host: Point[][], front: Point[][]): Point[][] {
-  const frontPoly = front[0] ?? [];
-  if (frontPoly.length < 3) return host;
-  return host.flatMap((contour) => {
-    const cuts = crossingsBetween(contour, frontPoly);
-    if (cuts.length === 0) return [contour];
-    return keepOutside([contour], front);
-  });
 }
 
 function keepOutside(chains: Point[][], front: Point[][]): Point[][] {
@@ -214,6 +216,29 @@ function keepOutside(chains: Point[][], front: Point[][]): Point[][] {
     }
   }
   return kept.length > 0 ? kept : chains;
+}
+
+function insertJunctions(chains: Point[][], other: Point[][]): Point[][] {
+  return chains.map((chain) => insertCuts(chain, other.flatMap((contour) => crossingsBetween(chain, contour))));
+}
+
+function insertCuts(chain: readonly Point[], cuts: readonly Point[]): Point[] {
+  if (cuts.length === 0 || chain.length < 2) return chain.map((point) => ({ ...point }));
+  const next: Point[] = [{ ...chain[0]! }];
+  for (let i = 0; i < chain.length - 1; i += 1) {
+    const a = chain[i]!;
+    const b = chain[i + 1]!;
+    const onSegment = cuts
+      .map((cut) => ({ cut, t: project(a, b, cut) }))
+      .filter((item) => item.t > 0.02 && item.t < 0.98 && distanceToSegment(item.cut, a, b) < 1.5)
+      .sort((left, right) => left.t - right.t);
+    for (const item of onSegment) {
+      const last = next[next.length - 1]!;
+      if (distance(last, item.cut) > 0.5) next.push({ ...item.cut });
+    }
+    if (distance(next[next.length - 1]!, b) > 0.5) next.push({ ...b });
+  }
+  return next.length >= 2 ? next : chain.map((point) => ({ ...point }));
 }
 
 function splitAtCrossings(chains: Point[][], other: Point[][]): Point[][] {
@@ -251,17 +276,35 @@ function splitChain(chain: readonly Point[], cuts: readonly Point[]): Point[][] 
 
 function isClosed(contours: Point[][]): boolean {
   const contour = contours[0];
-  if (!contour || contour.length < 4) return false;
-  return distance(contour[0]!, contour[contour.length - 1]!) < 2;
-}
-
-function areaOf(contours: Point[][]): number {
-  const contour = contours[0] ?? [];
-  let sum = 0;
-  for (let i = 0; i < contour.length - 1; i += 1) {
-    sum += contour[i]!.x * contour[i + 1]!.y - contour[i + 1]!.x * contour[i]!.y;
+  if (contours.length === 1) {
+    if (!contour || contour.length < 4) return false;
+    return distance(contour[0]!, contour[contour.length - 1]!) < 2;
   }
-  return Math.abs(sum) / 2;
+  // A closed outline split at a junction is several pieces whose ends all meet.
+  // It is still the colour region's edge. Treating it as an open stroke would
+  // throw away the piece that sits inside the neighbouring shape.
+  const ends: Point[] = [];
+  for (const piece of contours) {
+    if (piece.length < 2) continue;
+    ends.push(piece[0]!, piece[piece.length - 1]!);
+  }
+  if (ends.length < 4) return false;
+  const used = new Set<number>();
+  for (let i = 0; i < ends.length; i += 1) {
+    if (used.has(i)) continue;
+    let pair = -1;
+    for (let j = i + 1; j < ends.length; j += 1) {
+      if (used.has(j)) continue;
+      if (distance(ends[i]!, ends[j]!) < 2) {
+        pair = j;
+        break;
+      }
+    }
+    if (pair < 0) return false;
+    used.add(i);
+    used.add(pair);
+  }
+  return true;
 }
 
 function serialize(contours: Point[][]): string {
