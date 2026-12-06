@@ -48,16 +48,16 @@ export const ANATOMY: Readonly<Record<string, Anatomy>> = {
   komodo: {
     inside: [
       { marks: ['eye'], parents: ['head'] },
-      { marks: ['spot-a', 'spot-b'], parents: ['body'] },
+      { marks: ['spot-a', 'spot-b', 'spot-c', 'spot-d', 'spot-e', 'spot-f'], parents: ['body'] },
     ],
     joins: [['body', 'head'], ['body', 'tail'], ['body', 'leg-1'], ['body', 'leg-2'], ['body', 'leg-3'], ['body', 'leg-4'], ['head', 'tongue']],
   },
   orangutan: {
     inside: [{ marks: ['eye-left', 'eye-right', 'face', 'muzzle'], parents: ['head'] }],
-    joins: [['body', 'head'], ['body', 'arm-left'], ['body', 'arm-right'], ['body', 'leg-left'], ['body', 'leg-right'], ['head', 'tuft-mid']],
+    joins: [['body', 'head'], ['body', 'arm-left'], ['body', 'arm-right'], ['body', 'leg-left'], ['body', 'leg-right'], ['head', 'tuft-mid'], ['head', 'tuft-left'], ['head', 'tuft-right']],
   },
   'ondel-ondel': {
-    inside: [{ marks: ['eye-left', 'eye-right', 'pupil-left', 'band'], parents: ['head', 'sarong'] }],
+    inside: [{ marks: ['eye-left', 'eye-right', 'pupil-left', 'moustache', 'band', 'red-band'], parents: ['head', 'sarong'] }],
     joins: [['sarong', 'collar'], ['collar', 'head'], ['head', 'crown'], ['sarong', 'arm-left'], ['sarong', 'arm-right']],
   },
   'perahu-pinisi': {

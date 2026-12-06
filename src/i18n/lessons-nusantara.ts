@@ -75,7 +75,7 @@ export const NUSANTARA_LESSON_EN: Readonly<Record<string, LessonEnglish>> = {
     regions: {
       body: 'Body', head: 'Head', tail: 'Tail', eye: 'Eye', tongue: 'Tongue',
       'leg-1': 'Far back leg', 'leg-2': 'Far front leg', 'leg-3': 'Near back leg', 'leg-4': 'Near front leg',
-      'spot-a': 'Spot', 'spot-b': 'Spot',
+      'spot-a': 'Spot', 'spot-b': 'Spot', 'spot-c': 'Spot', 'spot-d': 'Spot', 'spot-e': 'Spot', 'spot-f': 'Spot',
     },
   },
   orangutan: {
@@ -94,7 +94,7 @@ export const NUSANTARA_LESSON_EN: Readonly<Record<string, LessonEnglish>> = {
     },
     regions: {
       head: 'Cheeks', body: 'Body', 'arm-left': 'Left arm', 'arm-right': 'Right arm',
-      'leg-left': 'Left leg', 'leg-right': 'Right leg', 'tuft-mid': 'Tuft',
+      'leg-left': 'Left leg', 'leg-right': 'Right leg', 'tuft-mid': 'Tuft', 'tuft-left': 'Tuft', 'tuft-right': 'Tuft',
       face: 'Face', muzzle: 'Muzzle', 'eye-left': 'Left eye', 'eye-right': 'Right eye',
     },
   },
@@ -131,7 +131,8 @@ export const NUSANTARA_LESSON_EN: Readonly<Record<string, LessonEnglish>> = {
       crown: { instruction: 'Draw the kembang kelapa, twelve strands.', hint: 'Sticks from the top of the head, a small blossom on each tip.' },
       arms: { instruction: 'Draw two arms beside the sarong.', hint: 'Arms hanging outside the sarong.' },
       eyes: { instruction: 'Draw the eyes, brows, moustache, patterned band, and hem.', hint: 'Big eyes, brows, and a moustache. A patterned band and a hem on the sarong.' },
-      'color-body': { instruction: 'Colour the sarong and the arms.', hint: 'The sarong first, then both arms.' },
+      'color-body': { instruction: 'Colour the costume.', hint: 'Fill the long body.' },
+      'color-arms': { instruction: 'Colour the arms.', hint: 'Both arms.' },
       'color-hem': { instruction: 'Colour the hem.', hint: 'The darker band at the bottom of the sarong.' },
       'color-head': { instruction: 'Colour the face.', hint: 'A male ondel-ondel face is red.' },
       'color-crown': { instruction: 'Colour the headdress and the shoulders.', hint: 'Shoulders, the band, and the twelve blossoms.' },
@@ -143,6 +144,9 @@ export const NUSANTARA_LESSON_EN: Readonly<Record<string, LessonEnglish>> = {
       'blossom-1': 'Blossom', 'blossom-2': 'Blossom', 'blossom-3': 'Blossom', 'blossom-4': 'Blossom',
       'blossom-5': 'Blossom', 'blossom-6': 'Blossom', 'blossom-7': 'Blossom', 'blossom-8': 'Blossom',
       'blossom-9': 'Blossom', 'blossom-10': 'Blossom', 'blossom-11': 'Blossom', 'blossom-12': 'Blossom',
+      'blossom-13': 'Blossom', 'blossom-14': 'Blossom', 'blossom-15': 'Blossom', 'blossom-16': 'Blossom',
+      'blossom-17': 'Blossom', 'blossom-18': 'Blossom',
+      'red-band': 'Red band', moustache: 'Moustache',
       'eye-left': 'Left eye', 'eye-right': 'Right eye',
       'pupil-left': 'Left pupil', 'pupil-right': 'Right pupil',
       'arm-left': 'Left arm', 'arm-right': 'Right arm',
