@@ -586,8 +586,9 @@ export function DrawingPad({ lesson, store, initialState, durable, notice, resto
           : ({ '--sheet-bottom': `${Math.round(sheetBottom)}px` } as CSSProperties)
       }
     >
-      {/* The stage is the whole screen. Controls overlay it; they do not
-          reserve a column, so the paper can use every pixel (D-49). */}
+      {/* The instruction bar and the next-step bar are in the flow, so the
+          stage is only the space that is left. Nothing in the bar can cover
+          the paper. */}
       <div className="pad__stage" ref={setStage}>
         <div
           className="stage__frame"
@@ -652,6 +653,7 @@ export function DrawingPad({ lesson, store, initialState, durable, notice, resto
           <ColorWell state={state} preset={preset} dispatch={dispatch} />
         </header>
 
+        <section className="instruction-bar" data-testid="instruction-bar">
         {notice === RESUME_NOTICE && !resumeToastHidden && (
           <div className="resume-toast" role="status">
             <p>{say(locale, notice)}</p>
@@ -711,6 +713,7 @@ export function DrawingPad({ lesson, store, initialState, durable, notice, resto
             onReplay={() => setPlayId((id) => id + 1)}
           />
         </div>
+        </section>
         <div className="step-nav">
           <StepNavigation
             lesson={lesson}

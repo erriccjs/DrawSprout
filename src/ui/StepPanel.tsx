@@ -78,8 +78,8 @@ export function StepPanel({
             ))}
           </span>
         </p>
-        {!collapsed && <h2 className="step-panel__instruction">{step.instruction}</h2>}
-        {!collapsed && step.hint !== undefined && <p className="step-panel__hint">{step.hint}</p>}
+        <h2 className="step-panel__instruction" data-testid="step-instruction">{step.instruction}</h2>
+        {step.hint !== undefined && <p className="step-panel__hint">{step.hint}</p>}
         <div className="step-panel__listen">
           <Mascot />
           <SpeakButton text={step.instruction} />

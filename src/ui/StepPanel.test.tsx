@@ -33,16 +33,17 @@ describe('the step card', () => {
     expect(next.className).toContain('button--primary');
   });
 
-  it('collapses to the dots and keeps the example out of the card', () => {
+  it('keeps the instruction in the card when it is folded, and the example stays out', () => {
     const { container } = renderCard();
     expect(container.querySelector('.target-preview')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Sembunyikan langkah' }));
-    expect(screen.queryByRole('heading', { name: CAT_LESSON.steps[0]!.instruction })).toBeNull();
+    expect(screen.getByRole('heading', { name: CAT_LESSON.steps[0]!.instruction })).toBeTruthy();
+    expect(container.querySelector('.step-panel')?.getAttribute('data-collapsed')).toBe('true');
     expect(screen.getByText('Tahap 1 dari 9', { exact: false })).toBeTruthy();
     expect(screen.getByRole('button', { name: /Lanjut/ })).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: 'Tampilkan langkah' }));
-    expect(screen.getByRole('heading', { name: CAT_LESSON.steps[0]!.instruction })).toBeTruthy();
+    expect(container.querySelector('.step-panel')?.getAttribute('data-collapsed')).toBe('false');
     expect(container.querySelector('.target-preview')).toBeNull();
   });
 
@@ -64,7 +65,8 @@ describe('the step card', () => {
         />
       </div>,
     );
-    expect(screen.queryByRole('heading', { name: CAT_LESSON.steps[0]!.instruction })).toBeNull();
+    expect(screen.getByRole('heading', { name: CAT_LESSON.steps[0]!.instruction })).toBeTruthy();
+    expect(document.querySelector('.step-panel')?.getAttribute('data-collapsed')).toBe('true');
     expect(screen.getByText('Tahap 1 dari 9', { exact: false })).toBeTruthy();
     expect(screen.getByRole('button', { name: /Lanjut/ })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Tampilkan langkah' }));
