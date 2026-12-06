@@ -15,26 +15,23 @@ describe('drawing chrome', () => {
       band(844, 390, 'phone-landscape'),
     ]) {
       expect(sample.inner).toBeGreaterThan(120);
-      expect(sample.chrome.top).toBeGreaterThan(48);
-      expect(sample.chrome.bottom).toBeGreaterThan(48);
+      expect(sample.chrome.top).toBeGreaterThan(0);
+      expect(sample.chrome.bottom).toBeGreaterThan(0);
     }
   });
 
   it('fits a portrait phone to the screen width under the step card', () => {
     const chrome = drawingChrome('phone-portrait', false);
     expect(chrome.side).toBe(PHONE_PORTRAIT_SIDE);
-    expect(chrome.top).toBe(136);
-    expect(chrome.bottom).toBe(80);
+    expect(chrome.top).toBe(8);
+    expect(chrome.bottom).toBe(8);
     const fittedWidth = 390 - chrome.side * 2;
     const fittedHeight = fittedWidth * 0.75;
     expect(fittedHeight).toBeLessThan(844 - chrome.top - chrome.bottom);
   });
 
-  it('drops the paper further when the phone note is open', () => {
-    const closed = drawingChrome('phone-portrait', false);
-    const open = drawingChrome('phone-portrait', true);
-    expect(open.top).toBeGreaterThan(closed.top);
-    expect(open.bottom).toBe(closed.bottom);
+  it('keeps the paper inset when the phone note is open, because that note is outside the stage', () => {
+    expect(drawingChrome('phone-portrait', true)).toEqual(drawingChrome('phone-portrait', false));
     expect(drawingChrome('tablet', true)).toEqual(drawingChrome('tablet', false));
   });
 });

@@ -26,17 +26,9 @@ export const TABLET_REFERENCE_CARD_RIGHT = 8 + 200 + 12;
 /** Visual margin on a portrait phone. Finger strokes still stop 28px from the screen edge. */
 export const PHONE_PORTRAIT_SIDE = 8;
 
-export function drawingChrome(layout: LayoutTier, noticeOpen: boolean): DrawingChrome {
-  const side = EDGE_DEAD_ZONE_PX;
-  if (layout === 'phone-portrait') {
-    // Just under the step card (and the tablet note when it is open). The
-    // tools follow the sheet, so the bottom reserve is only the Lanjut bar.
-    // A small side margin lets the 4:3 sheet use the screen width.
-    return { top: noticeOpen ? 208 : 136, bottom: 80, side: PHONE_PORTRAIT_SIDE };
-  }
-  if (layout === 'phone-landscape') {
-    return { top: noticeOpen ? 156 : 112, bottom: 64, side };
-  }
-  // Header row, then the open step card. Bottom bar is the large Lanjut.
-  return { top: 168, bottom: 96, side };
+export function drawingChrome(layout: LayoutTier, _noticeOpen: boolean): DrawingChrome {
+  // The instruction bar, header and Lanjut sit outside the stage, so the
+  // paper only needs a small margin inside the area it already owns.
+  const side = layout === 'phone-portrait' ? PHONE_PORTRAIT_SIDE : EDGE_DEAD_ZONE_PX;
+  return { top: 8, bottom: 8, side };
 }
