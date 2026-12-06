@@ -236,6 +236,11 @@ export function DrawingPad({ lesson, store, initialState, durable, notice, resto
     if (!viewport || stageBox.height <= 0) return CENTERED_PLACEMENT;
     const chrome = drawingChrome(layout, tabletNoticeOpen);
     const topAligned = placementForTop(stageBox.height, viewport.cssHeight, chrome.top);
+    // The instruction bar is outside the stage, so a portrait phone centres
+    // the paper in the space under that bar.
+    if (layout === 'phone-portrait' || (layout === 'tablet' && stageBox.height > stageBox.width)) {
+      return CENTERED_PLACEMENT;
+    }
     // The landscape sample card occupies the left margin. Slide the sheet
     // right of it. The sheet stays the same 4:3 size; only its left edge moves.
     if (layout === 'tablet' && stageBox.width > stageBox.height) {

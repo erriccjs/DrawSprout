@@ -3576,12 +3576,25 @@ html:has(.shell[data-layout^='phone'] > .finish) body {
 /* Tablets and landscape have room beside the paper, so the instruction
    box takes that empty column. A narrow portrait phone keeps the bar on top. */
 .shell:not([data-layout='phone-portrait']) .pad {
-  grid-template-columns: minmax(200px, 280px) minmax(0, 1fr) 76px;
+  grid-template-columns: minmax(200px, 280px) minmax(0, 1fr) 104px;
   grid-template-rows: auto minmax(0, 1fr) auto;
 }
 
 .shell:not([data-layout='phone-portrait']) .pad .float-header {
   grid-area: 1 / 1 / 2 / -1;
+  padding-right: 14px;
+  padding-left: 8px;
+}
+
+.shell:not([data-layout='phone-portrait']) .pad .float-dock {
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  width: 100%;
+  max-width: 100%;
+  transform: none;
+  align-items: center;
 }
 
 .shell:not([data-layout='phone-portrait']) .pad .instruction-bar,
@@ -3605,4 +3618,86 @@ html:has(.shell[data-layout^='phone'] > .finish) body {
 
 .shell:not([data-layout='phone-portrait']) .pad .step-nav {
   grid-area: 3 / 1 / 4 / -1;
+}
+
+/* A narrow portrait phone has no column beside the paper. The instruction
+   grows to fit its controls, the tools sit in a row under the paper, and the
+   paper uses the width that remains. */
+.shell[data-layout='phone-portrait'] .pad {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+}
+
+.shell[data-layout='phone-portrait'] .pad .instruction-bar,
+.shell[data-layout='phone-portrait'] .pad .instruction-bar:has(.step-panel[data-collapsed='false']) {
+  max-height: none;
+  overflow: visible;
+}
+
+.shell[data-layout='phone-portrait'] .pad .pad__stage {
+  grid-area: 3 / 1;
+}
+
+.shell[data-layout='phone-portrait'] .pad .float-dock {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  grid-area: 4 / 1;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 4px 8px 2px;
+  overflow: visible;
+}
+
+.shell[data-layout='phone-portrait'] .pad .step-nav {
+  grid-area: 5 / 1;
+}
+
+.shell[data-layout] .pad .step-reference--thumb,
+.shell[data-layout] .pad .step-reference--card {
+  position: relative;
+  top: auto;
+  left: auto;
+}
+
+.shell[data-layout='phone-portrait'] .pad .step-panel {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.shell[data-layout='phone-portrait'] .pad .step-panel[data-collapsed='true'] .step-panel__listen {
+  display: none;
+}
+
+.shell[data-layout='phone-portrait'] .pad .step-panel__listen {
+  width: 100%;
+}
+
+.shell[data-layout='phone-portrait'] .pad .float-dock .toolbar:not(.toolbar--settings) {
+  width: auto;
+  max-width: 100%;
+}
+
+.shell[data-layout='phone-portrait'] .pad .float-dock .toolbar__group--mode {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: none;
+}
+
+.shell[data-layout='phone-portrait'] .pad .trace-controls {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  transform: none;
+  width: 100%;
+  max-width: 100%;
 }
