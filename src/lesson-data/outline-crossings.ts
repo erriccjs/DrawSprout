@@ -248,15 +248,18 @@ function clipOutside(piece: Point[], fronts: Point[][]): Point[][] {
 
 function clipOne(chain: Point[], polygon: Point[]): Point[][] {
   if (!passesThrough(chain, polygon) && crossingsBetween(chain, polygon).length === 0) return [chain];
+  // A straight span can enter and leave a shape with both ends outside it.
+  // Put a point in that buried part so the walk below actually stops the line.
+  const samples = buryCrossings(chain, polygon);
   const kept: Point[][] = [];
   let current: Point[] | null = null;
   const clear = (point: Point) => boundaryDistance(point, polygon) <= 6 || !pointInPolygon(point, polygon);
-  for (let index = 0; index < chain.length; index += 1) {
-    const point = chain[index]!;
+  for (let index = 0; index < samples.length; index += 1) {
+    const point = samples[index]!;
     if (clear(point)) {
       if (!current) current = [];
-      if (index > 0 && !clear(chain[index - 1]!)) {
-        const hit = firstBoundaryHit(chain[index - 1]!, point, polygon);
+      if (index > 0 && !clear(samples[index - 1]!)) {
+        const hit = firstBoundaryHit(samples[index - 1]!, point, polygon);
         if (hit) current.push(hit);
       }
       current.push({ ...point });
@@ -269,6 +272,43 @@ function clipOne(chain: Point[], polygon: Point[]): Point[][] {
   }
   if (current && current.length >= 2) kept.push(current);
   return kept.length > 0 ? kept : [chain];
+}
+
+/** Add a sample inside each span that crosses the polygon, so both-ends-outside is not kept whole. */
+function buryCrossings(chain: readonly Point[], polygon: readonly Point[]): Point[] {
+  if (chain.length < 2) return chain.map((point) => ({ ...point }));
+  const samples: Point[] = [{ ...chain[0]! }];
+  const buried = (point: Point) => boundaryDistance(point, polygon) > 6 && pointInPolygon(point, polygon);
+  for (let index = 0; index < chain.length - 1; index += 1) {
+    const start = chain[index]!;
+    const end = chain[index + 1]!;
+    const hits = boundaryHits(start, end, polygon);
+    let previous = start;
+    for (const hit of hits) {
+      const mid = { x: (previous.x + hit.x) / 2, y: (previous.y + hit.y) / 2 };
+      if (buried(mid)) samples.push(mid);
+      samples.push(hit);
+      previous = hit;
+    }
+    const mid = { x: (previous.x + end.x) / 2, y: (previous.y + end.y) / 2 };
+    if (buried(mid)) samples.push(mid);
+    if (distance(samples[samples.length - 1]!, end) > 0.5) samples.push({ ...end });
+  }
+  return samples;
+}
+
+function boundaryHits(start: Point, end: Point, polygon: readonly Point[]): Point[] {
+  const hits: { t: number; point: Point }[] = [];
+  for (let index = 0; index < polygon.length; index += 1) {
+    const left = polygon[index]!;
+    const right = polygon[(index + 1) % polygon.length]!;
+    const hit = strictCross(start, end, left, right);
+    if (!hit) continue;
+    if (hits.some((other) => Math.abs(other.t - hit.t) < 0.01)) continue;
+    hits.push(hit);
+  }
+  hits.sort((left, right) => left.t - right.t);
+  return hits.map((hit) => hit.point);
 }
 
 function firstBoundaryHit(start: Point, end: Point, polygon: readonly Point[]): Point | null {

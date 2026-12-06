@@ -100,8 +100,14 @@ export const ANATOMY: Readonly<Record<string, Anatomy>> = {
     joins: [['body', 'head'], ['head', 'snout'], ['body', 'leg-front']],
   },
   elephant: {
-    inside: [{ marks: ['eye'], parents: ['head'] }],
-    joins: [['body', 'head'], ['head', 'trunk'], ['head', 'tusk'], ['body', 'leg-front'], ['head', 'ear']],
+    inside: [
+      { marks: ['eye'], parents: ['head'] },
+      { marks: ['inner-ear'], parents: ['ear'] },
+    ],
+    joins: [
+      ['body', 'head'], ['head', 'trunk'], ['head', 'tusk'], ['head', 'ear'],
+      ['body', 'leg-front'], ['body', 'leg-back'], ['body', 'leg-front-far'], ['body', 'leg-back-far'],
+    ],
   },
   bird: {
     inside: [{ marks: ['eye'], parents: ['head'] }],

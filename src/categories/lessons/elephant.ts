@@ -1,6 +1,7 @@
 /**
- * Elephant in side view, facing right. The body oval comes first.
- * The trunk is its own step so it stays one long line.
+ * Elephant in side view, facing right.
+ * A big round body, four column legs under it, a head with an ear flap,
+ * and a trunk that hangs and curls.
  */
 
 import { circle, ellipse } from '../shapes';
@@ -11,26 +12,32 @@ const HIDE = '#8e98a3';
 const EAR_PINK = '#e7b7b0';
 const TUSK = '#f4f1ea';
 
-const BODY = ellipse(360, 480, 165, 110);
-const HEAD = circle(580, 400, 95);
-const EAR = ellipse(500, 330, 78, 100);
-const INNER_EAR = ellipse(505, 335, 42, 58);
-/** A filled trunk. Both ends sit on the head, and the rest hangs in front. */
-const TRUNK = 'M 652 448 C 700 490 720 560 680 620 L 640 624 C 690 555 670 500 628 468';
-const TUSK_PATH = 'M 641 473 L 760 520 L 748 542 L 612 489';
-const LEG_FRONT = 'M 430 575 L 415 720 L 520 720 L 500 570';
-const LEG_BACK = 'M 250 585 L 230 720 L 340 720 L 325 580';
-const TAIL = 'M 200 450 C 140 455 130 520 175 540';
-const EYE = circle(660, 360, 10);
-const PUPIL = circle(664, 362, 4);
+/** Round back and top, flat belly so the four legs can stand on it. */
+const BODY = 'M 210 390 C 180 300, 280 230, 400 230 C 540 230, 630 300, 640 390 L 640 530 L 220 530 C 170 530, 160 460, 210 390 Z';
+const HEAD = circle(710, 400, 120);
+const EAR = ellipse(545, 325, 85, 120);
+const INNER_EAR = ellipse(500, 300, 32, 52);
+/** Wide at the face, hanging down, curling inward at the tip. */
+const TRUNK = 'M 790 455 C 870 510, 880 630, 820 710 C 770 770, 700 755, 725 695 C 785 650, 800 560, 760 500 Z';
+/** A short curved tusk beside the trunk, not a long stick. */
+const TUSK_PATH = 'M 735 490 C 790 500, 805 530, 775 548 C 765 520, 750 505, 725 498 Z';
+const LEG_BACK_FAR = 'M 235 495 L 315 495 L 305 690 L 245 690 Z';
+const LEG_BACK = 'M 330 488 L 420 488 L 410 715 L 340 715 Z';
+const LEG_FRONT_FAR = 'M 445 495 L 530 495 L 540 690 L 435 690 Z';
+const LEG_FRONT = 'M 555 482 L 650 482 L 660 715 L 545 715 Z';
+const TAIL = 'M 230 390 C 160 375, 140 445, 195 475';
+const EYE = circle(770, 355, 12);
+const PUPIL = circle(776, 357, 5);
 
 const HIDE_REGIONS = [
-  region('body', 'Badan', `${BODY} Z`, HIDE),
+  region('body', 'Badan', `${BODY}`, HIDE),
   region('head', 'Kepala', `${HEAD} Z`, HIDE),
   region('ear', 'Telinga', `${EAR} Z`, HIDE),
-  region('leg-front', 'Kaki depan', LEG_FRONT, HIDE),
+  region('leg-back-far', 'Kaki belakang jauh', LEG_BACK_FAR, HIDE),
   region('leg-back', 'Kaki belakang', LEG_BACK, HIDE),
-  region('trunk', 'Belalai', `${TRUNK} Z`, HIDE),
+  region('leg-front-far', 'Kaki depan jauh', LEG_FRONT_FAR, HIDE),
+  region('leg-front', 'Kaki depan', LEG_FRONT, HIDE),
+  region('trunk', 'Belalai', `${TRUNK}`, HIDE),
 ];
 
 export const ELEPHANT_CATEGORY: CategoryLesson = {
@@ -47,33 +54,35 @@ export const ELEPHANT_CATEGORY: CategoryLesson = {
   lesson: packageLesson({
     id: 'elephant',
     title: 'Gajah',
-    subtitle: 'Badan besar, lalu belalai',
-    contentVersion: '1.3.0',
+    subtitle: 'Badan bulat, empat kaki, lalu belalai',
+    contentVersion: '1.4.0',
     colorRegions: [
       ...HIDE_REGIONS,
       region('inner-ear', 'Dalam telinga', `${INNER_EAR} Z`, EAR_PINK),
-      region('tusk', 'Gading', `${TUSK_PATH} Z`, TUSK),
+      region('tusk', 'Gading', TUSK_PATH, TUSK),
     ],
     steps: [
-      outline('body', 'Gambar lonjong besar untuk badan.', [
+      outline('body', 'Gambar badan bulat yang besar.', [
         guide('body', BODY),
-      ], 'Badan gajah lebar dan rendah.'),
-      outline('head', 'Gambar kepala bulat di depan badan.', [
-        guide('head', HEAD),
-      ], 'Kepala menempel di ujung depan badan.'),
-      outline('ear', 'Gambar telinga besar.', [
+      ], 'Punggung melengkung. Perutnya rata, tempat kaki berdiri.'),
+      outline('ear', 'Gambar telinga lebar di depan badan.', [
         guide('ear', EAR),
-      ], 'Telinga lonjong di belakang kepala.'),
-      outline('trunk', 'Gambar belalai yang terisi.', [
+      ], 'Kepak lonjong di sambungan kepala dan badan.'),
+      outline('head', 'Gambar kepala bulat di depan telinga.', [
+        guide('head', HEAD),
+      ], 'Kepala menutupi bagian depan telinga.'),
+      outline('trunk', 'Gambar belalai panjang yang melengkung di ujung.', [
         guide('trunk', TRUNK),
-      ], 'Lebar di kepala, lalu menyempit ke bawah.'),
-      outline('tusk', 'Gambar gading di bawah belalai.', [
+      ], 'Lebar di wajah, lalu menggantung dan menggulung.'),
+      outline('tusk', 'Gambar gading kecil yang melengkung.', [
         guide('tusk', TUSK_PATH),
-      ], 'Gading pendek, tidak memotong belalai.'),
-      outline('legs', 'Gambar dua kaki.', [
+      ], 'Pendek, di samping pangkal belalai.'),
+      outline('legs', 'Gambar empat kaki yang gemuk.', [
+        guide('leg-back-far', LEG_BACK_FAR),
+        guide('leg-front-far', LEG_FRONT_FAR),
         guide('leg-back', LEG_BACK),
         guide('leg-front', LEG_FRONT),
-      ], 'Kaki belakang dulu, lalu kaki depan.'),
+      ], 'Empat tiang di bawah perut. Kaki jauh dulu, lalu kaki dekat.'),
       outline('tail', 'Gambar ekor.', [
         guide('tail', TAIL),
       ], 'Ekor pendek di belakang badan.'),
@@ -81,9 +90,9 @@ export const ELEPHANT_CATEGORY: CategoryLesson = {
         guide('eye', EYE),
         guide('pupil', PUPIL),
       ], 'Mata kecil di kepala.'),
-      colorStep('color-hide', 'Warnai kulit gajah.', HIDE_REGIONS.map((item) => item.id), HIDE, 'Sapukan kuas besar di badan, kepala, telinga, dan kaki.', 56),
+      colorStep('color-hide', 'Warnai kulit gajah.', HIDE_REGIONS.map((item) => item.id), HIDE, 'Sapukan kuas besar di badan, kepala, telinga, kaki, dan belalai.', 56),
       colorStep('color-ear', 'Warnai dalam telinga.', ['inner-ear'], EAR_PINK, 'Bagian dalam telinga, lebih kecil.', 28),
-      colorStep('color-tusk', 'Warnai gading.', ['tusk'], TUSK, 'Gading yang pendek di depan.', 16),
+      colorStep('color-tusk', 'Warnai gading.', ['tusk'], TUSK, 'Gading pendek yang melengkung.', 16),
     ],
   }),
 };
