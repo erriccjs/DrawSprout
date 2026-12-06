@@ -3572,3 +3572,37 @@ html:has(.shell[data-layout^='phone'] > .finish) body {
   width: auto;
   margin: 8px;
 }
+
+/* Tablets and landscape have room beside the paper, so the instruction
+   box takes that empty column. A narrow portrait phone keeps the bar on top. */
+.shell:not([data-layout='phone-portrait']) .pad {
+  grid-template-columns: minmax(200px, 280px) minmax(0, 1fr) 76px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.shell:not([data-layout='phone-portrait']) .pad .float-header {
+  grid-area: 1 / 1 / 2 / -1;
+}
+
+.shell:not([data-layout='phone-portrait']) .pad .instruction-bar,
+.shell:not([data-layout='phone-portrait']) .pad .instruction-bar:has(.step-panel[data-collapsed='false']) {
+  grid-area: 2 / 1;
+  max-height: none;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  border-bottom: 0;
+  border-right: 1px solid var(--line);
+}
+
+.shell:not([data-layout='phone-portrait']) .pad .pad__stage {
+  grid-area: 2 / 2;
+}
+
+.shell:not([data-layout='phone-portrait']) .pad .float-dock {
+  grid-area: 2 / 3;
+}
+
+.shell:not([data-layout='phone-portrait']) .pad .step-nav {
+  grid-area: 3 / 1 / 4 / -1;
+}

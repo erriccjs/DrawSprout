@@ -31,6 +31,13 @@ test('the instruction bar stays off the canvas while drawing and colouring', asy
     await expect(instruction).toBeVisible();
     await expectClearOfCanvas(page, instruction, canvas);
     await expectClearOfCanvas(page, bar, canvas);
+    const instructionBox = await instruction.boundingBox();
+    const canvasBox = await canvas.boundingBox();
+    if (viewport.name === 'phone') {
+      expect(instructionBox!.y + instructionBox!.height).toBeLessThanOrEqual(canvasBox!.y + 1);
+    } else {
+      expect(instructionBox!.x + instructionBox!.width).toBeLessThanOrEqual(canvasBox!.x + 1);
+    }
 
     const next = page.getByRole('button', { name: /Lanjut|Next/ });
     for (let step = 0; step < 12; step += 1) {
