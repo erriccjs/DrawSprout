@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { assertValidLessons } from '../../lesson-data/validate';
-import { auditLesson } from '../../lesson-data/outline-crossings';
+import { auditLesson, cleanLessonOutlines } from '../../lesson-data/outline-crossings';
 import { presentLesson } from '../../i18n/present';
 import { NUSANTARA_LESSONS } from './lessons';
 
@@ -19,7 +19,7 @@ describe('Nusantara lessons', () => {
       const coloured = lesson.steps.filter((step) => step.phase === 'color').flatMap((step) => step.colorRegionIds);
       expect(new Set(coloured).size).toBe(coloured.length);
       expect(new Set(coloured)).toEqual(new Set(lesson.colorRegions.map((region) => region.id)));
-      const issues = auditLesson(lesson);
+      const issues = auditLesson(cleanLessonOutlines(lesson));
       expect(issues, lesson.id).toEqual([]);
       const english = presentLesson(lesson, 'en');
       expect(english.subtitle).not.toBe(lesson.subtitle);

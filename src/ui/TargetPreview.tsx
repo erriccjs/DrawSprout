@@ -23,9 +23,10 @@ interface TargetPreviewProps {
   readonly step: LessonStep;
   readonly steps: readonly LessonStep[];
   readonly colorRegions: readonly ColorRegion[];
+  readonly lessonId?: string;
 }
 
-export function TargetPreview({ space, paths, title, step, steps, colorRegions }: TargetPreviewProps) {
+export function TargetPreview({ space, paths, title, step, steps, colorRegions, lessonId = '' }: TargetPreviewProps) {
   const { t } = useI18n();
   const preview = stepPreview({ steps, colorRegions }, Math.max(0, steps.indexOf(step)));
   const viewBox = previewViewBox(space, [
@@ -49,7 +50,7 @@ export function TargetPreview({ space, paths, title, step, steps, colorRegions }
           d={stroke.d}
           fill="none"
           stroke={PREVIEW_INK[stroke.kind]}
-          strokeWidth={previewStrokeWidth(stroke.kind)}
+          strokeWidth={previewStrokeWidth(stroke.kind, lessonId)}
           strokeDasharray={stroke.kind === 'construction' ? '12 14' : undefined}
           strokeLinecap="round"
           strokeLinejoin="round"

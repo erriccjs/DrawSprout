@@ -50,6 +50,7 @@ export function StepReference({ lesson, step, presentation }: StepReferenceProps
       step={step}
       steps={lesson.steps}
       colorRegions={lesson.colorRegions}
+      lessonId={lesson.id}
     />
   );
 

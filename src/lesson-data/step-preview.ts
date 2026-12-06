@@ -42,7 +42,7 @@ export interface StepPreview {
 const PAPER = 'paper';
 
 export function stepPreview(
-  lesson: Pick<LessonPackage, 'steps' | 'colorRegions'>,
+  lesson: Pick<LessonPackage, 'steps' | 'colorRegions'> & { id?: string },
   stepIndex: number,
 ): StepPreview {
   const step = lesson.steps[stepIndex];
@@ -64,25 +64,38 @@ export function stepPreview(
  * Its fills are the colour steps, in order: one step colour, that step's regions.
  */
 export function finishedSample(
-  lesson: Pick<LessonPackage, 'steps' | 'colorRegions'>,
+  lesson: Pick<LessonPackage, 'steps' | 'colorRegions'> & { id?: string },
 ): StepPreview {
   return stepPreview(lesson, Math.max(0, lesson.steps.length - 1));
 }
 
 /** Colour already laid down by the steps up to and including `throughIndex`. */
 export function colourStepFills(
-  lesson: Pick<LessonPackage, 'steps' | 'colorRegions'>,
+  lesson: Pick<LessonPackage, 'steps' | 'colorRegions'> & { id?: string },
   throughIndex: number,
 ): PreviewFill[] {
-  const fills: PreviewFill[] = [];
+  const rows: { fill: PreviewFill; depth: number }[] = [];
   for (const item of lesson.steps.slice(0, throughIndex + 1)) {
     if (item.phase !== 'color') continue;
     for (const region of lesson.colorRegions) {
       if (!item.colorRegionIds.includes(region.id)) continue;
-      fills.push({ id: `${item.id}-${region.id}`, d: region.d, fill: item.toolPreset.color });
+      rows.push({
+        depth: outlineDepth(lesson, region.id),
+        fill: { id: `${item.id}-${region.id}`, d: region.d, fill: item.toolPreset.color },
+      });
     }
   }
-  return fills;
+  rows.sort((left, right) => left.depth - right.depth);
+  return rows.map((row) => row.fill);
+}
+
+function outlineDepth(lesson: Pick<LessonPackage, 'steps'>, regionId: string): number {
+  const names = [regionId, regionId.replace(/^fur-/, '')];
+  let depth = -1;
+  lesson.steps.forEach((step, index) => {
+    if (step.guidePaths.some((guide) => names.includes(guide.id))) depth = index;
+  });
+  return depth;
 }
 
 function strokesFor(steps: readonly LessonStep[], stepIndex: number, step: LessonStep): PreviewStroke[] {
@@ -108,7 +121,7 @@ function strokesFor(steps: readonly LessonStep[], stepIndex: number, step: Lesso
 }
 
 function fillsFor(
-  lesson: Pick<LessonPackage, 'steps' | 'colorRegions'>,
+  lesson: Pick<LessonPackage, 'steps' | 'colorRegions'> & { id?: string },
   stepIndex: number,
   step: LessonStep,
 ): PreviewFill[] {
@@ -122,7 +135,8 @@ function fillsFor(
   return fills;
 }
 
-export function previewStrokeWidth(kind: PreviewKind): number {
+/** Same weight for every lesson, including a doodle. About 3–5 px on a sample tile. */
+export function previewStrokeWidth(kind: PreviewKind, _lessonId = ''): number {
   if (kind === 'new') return 10;
   if (kind === 'earlier') return 6;
   return 4;

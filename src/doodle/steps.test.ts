@@ -2,12 +2,38 @@ import { describe, expect, it } from 'vitest';
 import { assertValidLessons } from '../lesson-data';
 import type { RgbaImage } from '../photo/png';
 import { localizeSentence } from '../i18n/generated';
-import { stepPreview } from '../lesson-data/step-preview';
+import { finishedSample, PREVIEW_INK, previewStrokeWidth, stepPreview } from '../lesson-data/step-preview';
 import { coverByColour } from '../photo/flat-colour';
+import { sampleHouseLesson } from './sample-house';
 import { buildDoodleLesson, doodleInteriorCoverage, photoSampler } from './steps';
 import { fitPhoto } from '../trace/placement';
 
 describe('doodle step builder', () => {
+  it('draws doodle ink as a thin dark line, the same weight as any other lesson', () => {
+    const doodle = blank(160, 160);
+    const photo = blank(160, 160);
+    ring(doodle, 80, 80, 40, 4);
+    fillColour(photo, 0, 0, 160, 160, [230, 220, 200]);
+    fillColour(photo, 48, 48, 64, 64, [180, 110, 50]);
+    const lesson = buildDoodleLesson(doodle, photo);
+    const width = previewStrokeWidth('earlier', lesson.id);
+    expect(width).toBe(previewStrokeWidth('earlier', 'cat'));
+    expect(width).toBeGreaterThanOrEqual(4);
+    expect(width).toBeLessThanOrEqual(10);
+    const red = Number.parseInt(PREVIEW_INK.earlier.slice(1, 3), 16);
+    const green = Number.parseInt(PREVIEW_INK.earlier.slice(3, 5), 16);
+    const blue = Number.parseInt(PREVIEW_INK.earlier.slice(5, 7), 16);
+    expect(red * 0.3 + green * 0.59 + blue * 0.11).toBeLessThan(80);
+    const sample = finishedSample(lesson);
+    expect(sample.strokes.length).toBeGreaterThan(0);
+    expect(sample.strokes.every((stroke) => stroke.kind === 'earlier')).toBe(true);
+    expect(sample.fills.every((fill) => fill.fill !== PREVIEW_INK.earlier)).toBe(true);
+    const house = sampleHouseLesson();
+    expect(house.id.startsWith('doodle-')).toBe(true);
+    expect(house.steps.some((step) => step.phase !== 'color' && step.guidePaths.length > 0)).toBe(true);
+    expect(previewStrokeWidth('earlier', house.id)).toBeLessThanOrEqual(10);
+  });
+
   it('draws the head, keeps the features on it, and ignores a speck of background', () => {
     // A face: one head, two eyes, a nose -- plus a square of background in the
     // corner that survived the ink mask and belongs to nothing.

@@ -62,7 +62,7 @@ export function renderCumulativeStep(
     data[index + 2] = base.b;
     data[index + 3] = 255;
   }
-  for (const fill of colourStepFills({ steps: lesson.steps, colorRegions: lesson.colorRegions }, steps.length - 1)) {
+  for (const fill of colourStepFills(lesson, steps.length - 1)) {
     if (fill.fill === 'paper') continue;
     fillPath(data, width, height, fill.d, fill.fill);
   }
