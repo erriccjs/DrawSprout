@@ -54,7 +54,7 @@ export const ANATOMY: Readonly<Record<string, Anatomy>> = {
   },
   orangutan: {
     inside: [{ marks: ['eye-left', 'eye-right', 'face', 'muzzle'], parents: ['head'] }],
-    joins: [['body', 'head'], ['body', 'arm-left'], ['body', 'arm-right'], ['body', 'leg-left'], ['body', 'leg-right'], ['head', 'tuft-mid'], ['head', 'tuft-left'], ['head', 'tuft-right']],
+    joins: [['body', 'head'], ['body', 'arm-left'], ['body', 'arm-right'], ['body', 'leg-left'], ['body', 'leg-right'], ['head', 'tuft-mid']],
   },
   'ondel-ondel': {
     inside: [{ marks: ['eye-left', 'eye-right', 'pupil-left', 'moustache', 'band', 'red-band'], parents: ['head', 'sarong'] }],
@@ -70,7 +70,7 @@ export const ANATOMY: Readonly<Record<string, Anatomy>> = {
   },
   becak: {
     inside: [{ marks: ['seat'], parents: ['cabin'] }],
-    joins: [['cabin', 'hood'], ['cabin', 'wheel-mid'], ['cabin', 'wheel-front'], ['fork', 'wheel-back'], ['post-mid', 'saddle'], ['handle', 'cabin']],
+    joins: [['cabin', 'hood'], ['cabin', 'wheel-mid'], ['cabin', 'wheel-front'], ['fork', 'wheel-back'], ['stay', 'wheel-back'], ['post-mid', 'saddle'], ['post-mid', 'stay'], ['handle', 'cabin']],
   },
   'batik-kawung': {
     inside: [{
