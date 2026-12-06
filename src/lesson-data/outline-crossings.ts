@@ -133,18 +133,23 @@ function cutStub(chain: Point[], other: readonly Point[]): Point[] {
 }
 
 export function cleanLessonOutlines(lesson: LessonPackage): LessonPackage {
+  const authoredClosed = new Set(
+    lesson.steps.flatMap((step) => step.guidePaths)
+      .filter((path) => path.role === 'final-outline' && isRing(flattenContours(path.d)[0] ?? []))
+      .map((path) => path.id),
+  );
   let current = lesson;
   for (let pass = 0; pass < 2; pass += 1) {
-    const next = cleanOnce(current);
+    const next = cleanOnce(current, authoredClosed);
     if (next === current) break;
     current = next;
   }
   return current;
 }
 
-function cleanOnce(lesson: LessonPackage): LessonPackage {
+function cleanOnce(lesson: LessonPackage, authoredClosed: ReadonlySet<string>): LessonPackage {
   const originals = lesson.steps.flatMap((step) => step.guidePaths.filter((path) => path.role === 'final-outline'));
-  const repaired = repairOutlines(originals.map((path) => ({ id: path.id, d: path.d })));
+  const repaired = repairOutlines(originals.map((path) => ({ id: path.id, d: path.d })), authoredClosed);
   if (repaired.size === 0) return lesson;
   return {
     ...lesson,
@@ -164,7 +169,7 @@ function cleanOnce(lesson: LessonPackage): LessonPackage {
   };
 }
 
-function repairOutlines(paths: readonly { id: string; d: string }[]): Map<string, string> {
+function repairOutlines(paths: readonly { id: string; d: string }[], authoredClosed: ReadonlySet<string>): Map<string, string> {
   const contours = new Map(paths.map((path) => [path.id, flattenContours(path.d)]));
   const closed = new Map(paths.map((path) => [path.id, isClosed(contours.get(path.id) ?? [])]));
   let changed = false;
@@ -176,13 +181,16 @@ function repairOutlines(paths: readonly { id: string; d: string }[]): Map<string
       for (let later = index + 1; later < paths.length; later += 1) {
         const other = paths[later]!;
         if (!closed.get(other.id)) continue;
-        const front = contours.get(other.id) ?? [];
+        // A ring already cut into pieces is not a polygon. Treating a piece
+        // as one erased the rest of the outline, including a whole head.
+        const front = (contours.get(other.id) ?? []).filter((contour) => isRing(contour));
+        if (front.length === 0) continue;
         next = next.flatMap((piece) => clipOutside(piece, front));
       }
       for (const other of paths) {
         if (other.id === path.id) continue;
         const theirs = contours.get(other.id) ?? [];
-        if (!closed.get(path.id) && closed.get(other.id)) next = keepOutside(next, theirs);
+        if (!authoredClosed.has(path.id) && !closed.get(path.id) && closed.get(other.id)) next = keepOutside(next, theirs);
         else if (!closed.get(path.id) && !closed.get(other.id)) next = splitAtCrossings(next, theirs);
       }
       if (serialize(next) !== serialize(mine)) {
@@ -343,6 +351,10 @@ function splitChain(chain: readonly Point[], cuts: readonly Point[]): Point[][] 
   }
   if (current.length >= 2) pieces.push(current);
   return pieces.length > 0 ? pieces : [chain.map((point) => ({ ...point }))];
+}
+
+function isRing(points: readonly Point[]): boolean {
+  return points.length >= 4 && distance(points[0]!, points[points.length - 1]!) < 2;
 }
 
 function isClosed(contours: Point[][]): boolean {

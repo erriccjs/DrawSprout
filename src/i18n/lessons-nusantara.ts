@@ -68,7 +68,9 @@ export const NUSANTARA_LESSON_EN: Readonly<Record<string, LessonEnglish>> = {
       eye: { instruction: 'Draw an eye on the head.', hint: 'A small circle.' },
       'color-body': { instruction: 'Colour the body, the head, and the legs.', hint: 'One colour for the body, the head, and the legs.' },
       'color-tail': { instruction: 'Colour the tail.', hint: 'Fill the tail.' },
+      'color-spots': { instruction: 'Colour the spots.', hint: 'The spots inside the body.' },
       'color-eye': { instruction: 'Colour the eye.', hint: 'Fill the eye.' },
+      'color-tongue': { instruction: 'Colour the tongue.', hint: 'The forked tongue.' },
     },
     regions: {
       body: 'Body', head: 'Head', tail: 'Tail', eye: 'Eye',
@@ -106,7 +108,8 @@ export const NUSANTARA_LESSON_EN: Readonly<Record<string, LessonEnglish>> = {
       'color-cabin': { instruction: 'Colour the body.', hint: 'Fill the box.' },
       'color-hood': { instruction: 'Colour the hood.', hint: 'Fill the curved roof.' },
       'color-seat': { instruction: 'Colour the seat.', hint: 'Fill the seat.' },
-      'color-wheels': { instruction: 'Colour the three wheels.', hint: 'One colour for every wheel.' },
+      'color-wheels': { instruction: 'Colour the wheels.', hint: 'A light tyre so the spokes stay visible.' },
+      'color-hub': { instruction: 'Colour the hub.', hint: 'The small circle in the middle of the rear wheel.' },
     },
     regions: {
       cabin: 'Body', hood: 'Hood', seat: 'Passenger seat', saddle: 'Rider seat',
@@ -126,11 +129,15 @@ export const NUSANTARA_LESSON_EN: Readonly<Record<string, LessonEnglish>> = {
       'color-body': { instruction: 'Colour the costume and the arms.', hint: 'Fill the body, then both arms.' },
       'color-head': { instruction: 'Colour the face.', hint: 'Fill the head circle.' },
       'color-crown': { instruction: 'Colour the crown.', hint: 'Fill the triangle.' },
-      'color-eyes': { instruction: 'Colour the eyes.', hint: 'Fill both eyes.' },
+      collar: { instruction: 'Draw the wide shoulder piece.', hint: 'Wider than the sarong, sitting on top of it.' },
+      'color-eyes': { instruction: 'Colour the eyes.', hint: 'The white of the eyes.' },
+      'color-pupils': { instruction: 'Colour the pupils.', hint: 'The black circles inside the eyes.' },
     },
     regions: {
-      body: 'Body', sarong: 'Sarong', head: 'Head', crown: 'Headdress',
+      sarong: 'Sarong', band: 'Pattern band', collar: 'Shoulders', head: 'Face', 'blossom-mid': 'Blossom',
+      'blossom-l': 'Blossom', 'blossom-r': 'Blossom', 'blossom-ll': 'Blossom', 'blossom-rr': 'Blossom',
       'eye-left': 'Left eye', 'eye-right': 'Right eye',
+      'pupil-left': 'Left pupil', 'pupil-right': 'Right pupil',
       'arm-left': 'Left arm', 'arm-right': 'Right arm',
     },
   },
@@ -149,7 +156,7 @@ export const NUSANTARA_LESSON_EN: Readonly<Record<string, LessonEnglish>> = {
     regions: {
       hull: 'Hull',
       'sail-main': 'Upper main sail', 'sail-main-low': 'Lower main sail',
-      'sail-front': 'Upper bow sail', 'sail-front-low': 'Lower bow sail',
+      'sail-front': 'Upper bow sail', 'sail-front-low': 'Middle bow sail', 'sail-jib': 'Lower bow sail',
     },
   },
 };

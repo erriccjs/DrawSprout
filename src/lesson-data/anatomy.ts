@@ -46,19 +46,22 @@ export const ANATOMY: Readonly<Record<string, Anatomy>> = {
     joins: [['body', 'head'], ['head', 'ear-front'], ['body', 'paw-front'], ['body', 'paw-back']],
   },
   komodo: {
-    inside: [{ marks: ['eye'], parents: ['head'] }],
-    joins: [['body', 'head'], ['body', 'tail'], ['body', 'leg-1'], ['body', 'leg-2']],
+    inside: [
+      { marks: ['eye'], parents: ['head'] },
+      { marks: ['spot-a', 'spot-b'], parents: ['body'] },
+    ],
+    joins: [['body', 'head'], ['body', 'tail'], ['body', 'leg-1'], ['body', 'leg-2'], ['body', 'leg-3'], ['body', 'leg-4'], ['head', 'tongue']],
   },
   orangutan: {
-    inside: [{ marks: ['eye-left', 'eye-right', 'face'], parents: ['head'] }],
-    joins: [['body', 'head'], ['body', 'arm-left'], ['body', 'arm-right']],
+    inside: [{ marks: ['eye-left', 'eye-right', 'face', 'muzzle'], parents: ['head'] }],
+    joins: [['body', 'head'], ['body', 'arm-left'], ['body', 'arm-right'], ['body', 'leg-left'], ['body', 'leg-right'], ['head', 'tuft-mid']],
   },
   'ondel-ondel': {
-    inside: [{ marks: ['eye-left', 'eye-right'], parents: ['head'] }],
-    joins: [['body', 'head'], ['body', 'sarong'], ['head', 'crown'], ['body', 'arm-left'], ['body', 'arm-right']],
+    inside: [{ marks: ['eye-left', 'eye-right', 'pupil-left', 'band'], parents: ['head', 'sarong'] }],
+    joins: [['sarong', 'collar'], ['collar', 'head'], ['head', 'crown'], ['sarong', 'arm-left'], ['sarong', 'arm-right']],
   },
   'perahu-pinisi': {
-    joins: [['hull', 'mast'], ['hull', 'mast-fore'], ['mast', 'sail-main'], ['mast-fore', 'sail-front']],
+    joins: [['hull', 'mast'], ['hull', 'mast-fore'], ['mast', 'sail-main'], ['mast-fore', 'sail-front'], ['hull', 'bowsprit']],
     inside: [],
   },
   'rumah-gadang': {

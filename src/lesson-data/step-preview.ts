@@ -135,10 +135,8 @@ function fillsFor(
   return fills;
 }
 
-export function previewStrokeWidth(kind: PreviewKind, lessonId = ''): number {
-  // A doodle line is traced around both sides of the ink. A wider stroke
-  // covers the paper that would otherwise show between those two edges.
-  if (lessonId.startsWith('doodle-')) return kind === 'construction' ? 4 : 64;
+/** Same weight for every lesson, including a doodle. About 3–5 px on a sample tile. */
+export function previewStrokeWidth(kind: PreviewKind, _lessonId = ''): number {
   if (kind === 'new') return 10;
   if (kind === 'earlier') return 6;
   return 4;

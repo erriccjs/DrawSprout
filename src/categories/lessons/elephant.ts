@@ -16,7 +16,7 @@ const HEAD = circle(580, 400, 95);
 const EAR = ellipse(500, 330, 78, 100);
 const INNER_EAR = ellipse(505, 335, 42, 58);
 /** A filled trunk. Both ends sit on the head, and the rest hangs in front. */
-const TRUNK = 'M 670 412 C 830 500 880 640 780 730 L 680 750 C 760 640 740 530 645 460';
+const TRUNK = 'M 652 448 C 700 490 720 560 680 620 L 640 624 C 690 555 670 500 628 468';
 const TUSK_PATH = 'M 641 473 L 760 520 L 748 542 L 612 489';
 const LEG_FRONT = 'M 430 575 L 415 720 L 520 720 L 500 570';
 const LEG_BACK = 'M 250 585 L 230 720 L 340 720 L 325 580';
